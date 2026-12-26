@@ -170,6 +170,7 @@ const toolbox=`${intro('GitHub directory','AI toolbox',tools.length+' projects a
 <p>Filters match exact labels. Check MCP, skills and standalone companions separately when looking for tools that can work with either assistant. AG refers to Antigravity.</p>
 <p>These projects were selected from public GitHub repositories and documentation. They have not all been benchmarked. Review the linked code, permissions, pricing and data handling before installing. Bookmark a tool to save it in this browser. Export your full shortlist to keep a copy.</p>
 </details>
+<p class="stack-cta">${sideLink('stack.html','Build a tailored shortlist with the AI Stack Builder')}</p>
 <div class="filters enhanced">
   <div class="input-row">${field('tools-search','Search by name, task or repo')}
   <select id="category" aria-label="Filter by category"><option value="">All categories</option>${db.categories.map((g,i)=>`<option value="${i+1}">${esc(g.short)}</option>`).join('')}</select>
@@ -183,6 +184,96 @@ const toolbox=`${intro('GitHub directory','AI toolbox',tools.length+' projects a
 <div class="empty" id="empty" hidden><h2>No matching tools</h2><p>Try another search or save a project using its bookmark.</p><button class="btn secondary" id="clear">Show all tools</button></div>
 ${categories}`
 save('toolbox.html',layout('toolbox','AI toolbox','A searchable directory of GitHub tools for JavaScript, Antigravity and Claude Code.',toolbox))
+const stack=`${intro('Interactive guide','Build your AI stack','Choose how you work. Get a focused shortlist, setup steps and measurement sheet from '+tools.length+' developer tools.')}
+<div id="stack-app">
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="i-guide" viewBox="0 0 24 24"><path d="M3 4q6-1 9 2 3-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-5m6 5V5m6 11V8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-vue" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M0 2h5l7 12 7-12h5L12 23Z"/><path fill="currentColor" opacity=".45" stroke="none" d="M5 2h4.5L12 6l2.5-4H19l-7 12Z"/></symbol>
+<symbol id="i-react" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.25"><ellipse cx="12" cy="12" rx="11" ry="4.3"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.45" fill="currentColor"/></g></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><circle fill="currentColor" stroke="none" cx="12" cy="12" r="11.5"/><path stroke="var(--panel)" stroke-width="1.65" d="M7 17V7l11 14M16 7v6"/></symbol>
+</defs></svg>
+<noscript><p class="sg-noscript">This interactive builder needs JavaScript to calculate your recommendations. Browse the <a href="toolbox.html">AI toolbox</a> instead.</p></noscript>
+<div class="sg-bar">
+<nav class="sg-tabs" aria-label="Stack Builder sections">
+<a href="#stack"><svg class="ic" aria-hidden="true"><use href="#i-tune"/></svg>Builder</a>
+<a href="#setup"><svg class="ic" aria-hidden="true"><use href="#i-guide"/></svg>Setup</a>
+<a href="#audit"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>All ${tools.length}</a>
+<a href="#measure"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Measure</a>
+</nav>
+<button type="button" class="sg-solid" id="save"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Export <span class="sg-wide">setup</span></button>
+</div>
+<div class="sg-frame">
+<aside class="sg-aside" aria-labelledby="asideTitle">
+<div class="sg-rail"><div class="railTitle"><h2 id="asideTitle">Your project</h2><button class="link" id="reset" type="button">Reset</button></div>
+<form id="chooser" autocomplete="off">
+<fieldset><legend>Framework</legend>
+<div class="tiles" id="frameworks"></div>
+<div id="versionBox" class="subpick"><label for="version">Next.js version</label><select name="version" id="version"></select></div>
+</fieldset>
+<fieldset><legend>Assistant</legend><div class="agents" id="assistants"></div></fieldset>
+<div class="field"><label for="task">What are you working on?</label><select name="task" id="task"></select></div>
+<fieldset><legend>Level of detail</legend>
+<div class="seg" id="depths"></div>
+<small id="depthText"></small>
+</fieldset>
+<details id="additional"><summary>Project details <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+<div id="additionalFields">
+<div><label for="size">Codebase</label><select name="size" id="size"></select></div>
+<div><label for="tests">Test suite</label><select name="tests" id="tests"></select></div>
+<div><label for="data">Database tools</label><select name="data" id="data"></select></div>
+<div id="browserBox"><label for="browser">Antigravity browser</label><select name="browser" id="browser"></select></div>
+</div></details>
+</form>
+</div>
+<p class="local" id="storage"></p>
+</aside>
+<div class="sg-main">
+<div id="mobileNote" role="status" class="sr"></div>
+<section id="stack" class="screen"><div id="picks"></div></section>
+<section id="setup" class="screen" hidden><div id="instructions"></div></section>
+<section id="audit" class="screen" hidden>
+<div class="headline"><div class="eyebrow" id="auditScope"></div><h2>All ${tools.length} decisions</h2><p>Each verdict reflects the current selection. Open any row for the project link and setup notes.</p></div>
+<div class="controls">
+<div class="searchrow"><label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Search tools or problems" aria-label="Search tools or problems"></label>
+<select id="category" aria-label="Filter by category"></select></div>
+<div class="flags" aria-label="Filter by recommendation" role="group"></div>
+<div class="railTitle"><span id="found" role="status"></span><button type="button" id="wipe" class="link">Clear filters</button></div>
+</div>
+<div id="list"></div>
+<details class="info"><summary>How recommendations work<svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+<p>Start here covers the immediate task. On demand items answer a specific follow-up question. Reuse means keep the tool if it is working. Later means reconsider when the problem repeats. Skip marks overlap or extra overhead. Outside setup means the selected project lacks a relevant framework, version, host or service. This is a fit decision, not a universal compatibility claim.</p>
+<p>These rules prioritise an exact starting location, focused output and verifiable behaviour. They use the earlier ${tools.length}-project review and published documentation. No live benchmarks or local project scans are involved.</p></details>
+</section>
+<section id="measure" class="screen" hidden>
+<div class="headline"><div class="eyebrow" id="usageScope"></div><h2>Measure a finished fix</h2><p>Try one change at a time. Compare similar tasks in the same assistant, model and effort level. Include retries, time reviewing and all sessions that contributed.</p></div>
+<div id="track"></div>
+<div class="calc">
+<h2>Compare two groups</h2><p>Enter totals for equally sized groups. Entries stay with this selection until you reload the page. Compare the same token definition on both sides.</p>
+<div class="calcgrid"><span>Group totals</span><b>Before</b><b>Trial</b><span>Accepted fixes</span><input id="adone" aria-label="Before accepted fixes" min="0" step="1" type="number" inputmode="decimal" placeholder="—"><input id="bdone" aria-label="Trial accepted fixes" min="0" step="1" type="number" inputmode="decimal" placeholder="—"><span>Reported tokens</span><input id="atok" aria-label="Before reported tokens" min="0" step="1" type="number" inputmode="decimal" placeholder="—"><input id="btok" aria-label="Trial reported tokens" min="0" step="1" type="number" inputmode="decimal" placeholder="—"><span>Elapsed minutes</span><input id="amin" aria-label="Before elapsed minutes" min="0" step="any" type="number" inputmode="decimal" placeholder="—"><input id="bmin" aria-label="Trial elapsed minutes" min="0" step="any" type="number" inputmode="decimal" placeholder="—"><span>Reopened fixes</span><input id="abug" aria-label="Before reopened fixes" min="0" step="1" type="number" inputmode="decimal" placeholder="—"><input id="bbug" aria-label="Trial reopened fixes" min="0" step="1" type="number" inputmode="decimal" placeholder="—">
+<span>Tokens / fix</span><strong id="at">—</strong><strong id="bt">—</strong>
+<span>Minutes / fix</span><strong id="am">—</strong><strong id="bm">—</strong>
+</div><div class="result" id="result" role="status">Enter both groups to see the change per accepted fix.</div><button type="button" id="blank">Clear values</button></div>
+<div class="info"><h3>Keep quality in the comparison</h3>
+<p>Count a fix when it meets the requirement, passes the agreed checks and survives review. If more fixes reopen, inspect those failures before keeping a tool.</p>
+<p>Use equivalent token fields and cache accounting. Compare the two assistants separately. Missing records are unknown. Token counts, command compression and subscription quotas measure different things.</p></div>
+</section>
+</div>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="fallback"><div class="railTitle"><h3>Copy this text</h3><button type="button" class="link" id="closeDialog">Close</button></div><textarea readonly aria-label="Text to copy"></textarea></dialog>
+</div>`
+save('stack.html',layout('stack','AI Stack Builder','Choose your framework, assistant and task to get a tailored shortlist, setup guide and measurement sheet from 120 developer tools.',stack))
+index.push({type:'Builder',name:'AI Stack Builder',path:'stack.html',text:'Interactive shortlist builder for Vue, React, Next.js, Antigravity and Claude Code across 120 tools with setup instructions and measurement calculator.'})
 prompts.sort((a,b)=>Number(b.id==='39')-Number(a.id==='39'))
 for(const p of prompts)index.push({type:'Prompt',name:p.title,path:'prompts.html#'+p.key,text:p.text})
 const library=`${intro('Copy and adapt','Prompt library',prompts.length+' examples from the handbook. Replace bracketed details with real paths, expected behavior and the checks you want to see.')}

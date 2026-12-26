@@ -190,6 +190,7 @@ pre code{color:inherit;padding:0;background:none;font:inherit;overflow-wrap:norm
 .legend dt{font-weight:bold;color:var(--text)}
 .legend dd{margin:0}
 .legend p{margin-bottom:8px}
+.stack-cta{margin:-10px 0 22px}
 .filters{background:var(--panel);padding:17px 20px;border-radius:15px;border:1px solid var(--line);margin-top:20px}
 .input-row{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:12px}
 .search-field,select{display:flex;align-items:center;min-height:46px;color:var(--text);border:1px solid var(--line);padding:10px 13px;gap:10px;border-radius:9px;background:var(--bg);font-size:16px;width:100%}

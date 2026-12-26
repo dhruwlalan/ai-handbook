@@ -42,7 +42,7 @@ for(const [file,{raw}] of html){
 const css=read('docs/assets/style.css')
 for(const file of matches(css,/url\(([^)]+)\)/g))check('assets/style.css',file)
 assert.equal(css.split('{').length,css.split('}').length)
-assert.equal(html.size,ids.length+5,'Unexpected page count. Check for stale docs/lessons pages.')
+assert.equal(html.size,ids.length+6,'Unexpected page count. Check for stale docs/lessons pages.')
 const index=JSON.parse(read('docs/assets/index-data.js').trim().replace('window.handbookIndex = ','').slice(0,-1))
 unique(index.map(item=>item.path),'search path')
 for(const r of index)check('index.html',r.path)

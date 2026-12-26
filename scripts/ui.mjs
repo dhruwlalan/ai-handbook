@@ -33,7 +33,7 @@ export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 export const num=n=>String(n).padStart(2,'0')
 export const inline=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
 export const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')
-const nav=[['index','Overview'],['handbook','Handbook'],['toolbox','Toolbox'],['prompts','Prompts'],['labs','Labs']]
+const nav=[['index','Overview'],['handbook','Handbook'],['toolbox','Toolbox'],['stack','Stack'],['prompts','Prompts'],['labs','Labs']]
 export function layout(page,title,desc,body,lesson=null){
   const root=lesson?'../':'./'
   const brand=`<a href="${root}index.html" class="brand"><img src="${root}assets/logo.svg" width="34" height="34" alt="">AI Handbook</a>`
@@ -48,7 +48,7 @@ export function layout(page,title,desc,body,lesson=null){
 <link rel="icon" type="image/svg+xml" href="${root}assets/logo.svg">
 <script>try{if(localStorage.getItem('ai-handbook.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}<\/script>
 <link rel="stylesheet" href="${root}assets/style.css">
-<script defer src="${root}assets/index-data.js"><\/script>
+${page==='stack'?`<link rel="stylesheet" href="${root}assets/stack-guide.css">\n<script defer src="${root}assets/stack-guide.js"><\/script>\n`:''}<script defer src="${root}assets/index-data.js"><\/script>
 <script defer src="${root}assets/site.js"><\/script>
 </head>
 <body data-root="${root}" data-page="${page}"${lesson?' data-lesson="'+lesson.id+'"':''}>
