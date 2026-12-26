@@ -145,15 +145,23 @@ save('handbook.html',layout('handbook','Handbook','All chapters, lessons and qui
 
 const categories=db.categories.map((g,i)=>`<section class="tool-group" id="category-${i+1}" data-category="${i+1}">
   <div class="section-head"><div><small>Category ${num(i+1)}</small><h2>${esc(g.name)}</h2><p>${esc(g.desc)}</p></div></div>
-  <div class="tool-grid">${g.tools.map(t=>{
-    index.push({type:'Tool',name:t.title,path:toolURL(t),text:[t.what,t.note,t.kind,t.route,toolName(t),g.short].join(' ')})
-    return `<article id="tool-${t.id}" class="tool" data-route="${esc(t.route)}" data-pick="${db.picks.includes(t.id)}">
-      <div class="tool-title"><div><h3><a href="${esc(t.url)}" rel="noopener noreferrer" target="_blank">${esc(t.title)} ${icon('external',17)}</a></h3><code>${esc(toolName(t))}</code></div>
-      <button class="save bare enhanced" aria-label="Save ${esc(t.title)}" aria-pressed="false" title="Save to shortlist">${icon('bookmark',20)}</button></div>
-      <div class="labels"><span>${esc(t.route)}</span>${esc(t.kind)}${db.picks.includes(t.id)?'<b>Starter pick</b>':''}</div>
-      <p class="what">${esc(t.what)}</p><p class="note">${esc(t.note)}</p>
-    </article>`
-  }).join('')}</div>
+  <div class="table-wrap tool-table-wrap" tabindex="0" role="region" aria-labelledby="category-caption-${i+1}">
+    <table class="tool-table">
+      <caption id="category-caption-${i+1}" class="visually-hidden">${esc(g.name)}</caption>
+      <colgroup><col class="col-tool"><col class="col-route"><col class="col-what"><col class="col-note"><col class="col-save enhanced"></colgroup>
+      <thead><tr><th scope="col">Tool</th><th scope="col">Integration</th><th scope="col">What it does</th><th scope="col">Note</th><th scope="col" class="col-save enhanced">Save</th></tr></thead>
+      <tbody>${g.tools.map(t=>{
+        index.push({type:'Tool',name:t.title,path:toolURL(t),text:[t.what,t.note,t.kind,t.route,toolName(t),g.short].join(' ')})
+        return `<tr id="tool-${t.id}" class="tool" data-route="${esc(t.route)}" data-pick="${db.picks.includes(t.id)}">
+          <th scope="row" class="tool-name"><a href="${esc(t.url)}" rel="noopener noreferrer" target="_blank">${esc(t.title)} ${icon('external',14)}</a><code>${esc(toolName(t))}</code>${db.picks.includes(t.id)?'<b class="pick">Starter pick</b>':''}</th>
+          <td class="labels"><span>${esc(t.route)}</span><div class="tool-kind">${esc(t.kind)}</div></td>
+          <td class="what">${esc(t.what)}</td>
+          <td class="note">${esc(t.note)}</td>
+          <td class="tool-save enhanced"><button class="save bare" aria-label="Save ${esc(t.title)}" aria-pressed="false" title="Save to shortlist">${icon('bookmark',18)}</button></td>
+        </tr>`
+      }).join('')}</tbody>
+    </table>
+  </div>
   <aside class="tip"><h3>${icon('bulb')} Try this</h3><p>${esc(g.example)}</p></aside></section>`).join('')
 const field=(id,placeholder)=>`<label class="search-field">${icon('search')}<input type="search" id="${id}" placeholder="${placeholder}" aria-label="${placeholder}"></label>`
 const toolbox=`${intro('GitHub directory','AI toolbox',tools.length+' projects across '+db.categories.length+' categories for Vue, React, Next.js and the work around them.')}
