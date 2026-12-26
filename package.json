@@ -1,0 +1,12 @@
+{
+  "name": "ai-handbook",
+  "version": "1.0.0",
+  "description": "A static field guide to full-stack development with Antigravity and Claude Code",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --check docs/assets/site.js && node scripts/check.mjs"
+  }
+}

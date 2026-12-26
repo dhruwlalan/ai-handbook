@@ -1,0 +1,302 @@
+{
+  "overview": {
+    "name": "Claude extensions",
+    "url": "https://code.claude.com/docs/en/features-overview"
+  },
+  "best": {
+    "name": "Claude best practices",
+    "url": "https://code.claude.com/docs/en/best-practices"
+  },
+  "discovery": {
+    "name": "Google discovery",
+    "url": "https://antigravity.google/docs/customization-discovery/"
+  },
+  "memory": {
+    "name": "Claude memory",
+    "url": "https://code.claude.com/docs/en/memory"
+  },
+  "agstart": {
+    "name": "Antigravity setup",
+    "url": "https://antigravity.google/docs/getting-started/"
+  },
+  "setup": {
+    "name": "Claude setup",
+    "url": "https://code.claude.com/docs/en/setup"
+  },
+  "trust": {
+    "name": "Workspace trust",
+    "url": "https://antigravity.google/docs/workspace-trust/"
+  },
+  "rules": {
+    "name": "Antigravity rules",
+    "url": "https://antigravity.google/docs/rules/"
+  },
+  "migration": {
+    "name": "Workflow migration",
+    "url": "https://antigravity.google/docs/migration/workflows-to-skills/"
+  },
+  "settings": {
+    "name": "Claude settings",
+    "url": "https://code.claude.com/docs/en/settings"
+  },
+  "permissions": {
+    "name": "Claude permissions",
+    "url": "https://code.claude.com/docs/en/permissions"
+  },
+  "cheat": {
+    "name": "Google commands",
+    "url": "https://antigravity.google/docs/cheatsheet/"
+  },
+  "commands": {
+    "name": "Claude commands",
+    "url": "https://code.claude.com/docs/en/commands"
+  },
+  "agskills": {
+    "name": "Antigravity skills",
+    "url": "https://antigravity.google/docs/skills/"
+  },
+  "agplan": {
+    "name": "Antigravity planning",
+    "url": "https://antigravity.google/docs/plan/"
+  },
+  "agimpl": {
+    "name": "Plan artifacts",
+    "url": "https://antigravity.google/docs/implementation-plan/"
+  },
+  "spec": {
+    "name": "Skills specification",
+    "url": "https://agentskills.io/specification"
+  },
+  "ccskills": {
+    "name": "Claude skills",
+    "url": "https://code.claude.com/docs/en/skills"
+  },
+  "creator": {
+    "name": "Skill Creator",
+    "url": "https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md"
+  },
+  "aghooks": {
+    "name": "Google hooks",
+    "url": "https://antigravity.google/docs/hooks/"
+  },
+  "cchooks": {
+    "name": "Claude hooks",
+    "url": "https://code.claude.com/docs/en/hooks"
+  },
+  "hookguide": {
+    "name": "Claude hook examples",
+    "url": "https://code.claude.com/docs/en/hooks-guide"
+  },
+  "mcp": {
+    "name": "MCP architecture",
+    "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+  },
+  "agmcp": {
+    "name": "Antigravity MCP",
+    "url": "https://antigravity.google/docs/mcp/"
+  },
+  "ccmcp": {
+    "name": "Claude MCP",
+    "url": "https://code.claude.com/docs/en/mcp"
+  },
+  "agsub": {
+    "name": "Google subagents",
+    "url": "https://antigravity.google/docs/subagents/"
+  },
+  "ccsub": {
+    "name": "Claude subagents",
+    "url": "https://code.claude.com/docs/en/sub-agents"
+  },
+  "costs": {
+    "name": "Claude usage",
+    "url": "https://code.claude.com/docs/en/costs"
+  },
+  "agplugin": {
+    "name": "Google plugins",
+    "url": "https://antigravity.google/docs/plugins/"
+  },
+  "ccplugin": {
+    "name": "Claude plugins",
+    "url": "https://code.claude.com/docs/en/plugins/overview"
+  },
+  "ccinstall": {
+    "name": "Claude installs",
+    "url": "https://code.claude.com/docs/en/plugins/install"
+  },
+  "agperm": {
+    "name": "Google permissions",
+    "url": "https://antigravity.google/docs/permissions/"
+  },
+  "graph": {
+    "name": "Graphify CLI",
+    "url": "https://github.com/Graphify-Labs/graphify"
+  },
+  "graphag": {
+    "name": "Graphify setup",
+    "url": "https://graphify.com/blog/antigravity-plugin-setup"
+  },
+  "graphfresh": {
+    "name": "Graph refresh",
+    "url": "https://docs.graphify.com/open-source/features/keep-the-graph-fresh"
+  },
+  "pony": {
+    "name": "Ponytail",
+    "url": "https://github.com/DietrichGebert/ponytail"
+  },
+  "ponyinstall": {
+    "name": "Ponytail setup",
+    "url": "https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md"
+  },
+  "super": {
+    "name": "Superpowers",
+    "url": "https://github.com/obra/superpowers"
+  },
+  "vercel": {
+    "name": "Vercel skills",
+    "url": "https://github.com/vercel-labs/agent-skills"
+  },
+  "vueskills": {
+    "name": "Vue skills",
+    "url": "https://github.com/vuejs-ai/skills"
+  },
+  "frontend": {
+    "name": "Frontend Design",
+    "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md"
+  },
+  "webtest": {
+    "name": "Webapp Testing",
+    "url": "https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md"
+  },
+  "context7": {
+    "name": "Context7",
+    "url": "https://github.com/upstash/context7"
+  },
+  "playwrightmcp": {
+    "name": "Playwright MCP",
+    "url": "https://github.com/microsoft/playwright-mcp"
+  },
+  "chrome": {
+    "name": "DevTools MCP",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+  },
+  "ghmcp": {
+    "name": "GitHub MCP",
+    "url": "https://github.com/github/github-mcp-server"
+  },
+  "agbrowser": {
+    "name": "Google browser",
+    "url": "https://antigravity.google/docs/browser/"
+  },
+  "agbuild": {
+    "name": "Google authoring",
+    "url": "https://antigravity.google/docs/build-plugins/"
+  },
+  "cccreate": {
+    "name": "Claude authoring",
+    "url": "https://code.claude.com/docs/en/plugins/create"
+  },
+  "security": {
+    "name": "Claude security",
+    "url": "https://code.claude.com/docs/en/security"
+  },
+  "checkpoint": {
+    "name": "Rewind",
+    "url": "https://code.claude.com/docs/en/checkpointing"
+  },
+  "agusage": {
+    "name": "Google plans",
+    "url": "https://antigravity.google/docs/plans/"
+  },
+  "agquota": {
+    "name": "Google quota",
+    "url": "https://antigravity.google/docs/cli/commands/usage/"
+  },
+  "aglearn": {
+    "name": "Google Learn",
+    "url": "https://antigravity.google/docs/commands/learn/"
+  },
+  "projects": {
+    "name": "Google projects",
+    "url": "https://antigravity.google/docs/projects/"
+  },
+  "git": {
+    "name": "Git worktrees",
+    "url": "https://git-scm.com/docs/git-worktree"
+  },
+  "actions": {
+    "name": "Claude Actions",
+    "url": "https://code.claude.com/docs/en/github-actions"
+  },
+  "ghsecure": {
+    "name": "GitHub security",
+    "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+  },
+  "checkout": {
+    "name": "Checkout",
+    "url": "https://github.com/actions/checkout"
+  },
+  "setupnode": {
+    "name": "Setup Node",
+    "url": "https://github.com/actions/setup-node"
+  },
+  "menu": {
+    "name": "WAI menu",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/"
+  },
+  "menubutton": {
+    "name": "Menu button",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
+  },
+  "react": {
+    "name": "React state",
+    "url": "https://react.dev/learn/choosing-the-state-structure"
+  },
+  "effect": {
+    "name": "React effects",
+    "url": "https://react.dev/reference/react/useEffect"
+  },
+  "vuewatch": {
+    "name": "Vue watchers",
+    "url": "https://vuejs.org/guide/essentials/watchers.html"
+  },
+  "vuetest": {
+    "name": "Vue testing",
+    "url": "https://vuejs.org/guide/scaling-up/testing.html"
+  },
+  "nextauth": {
+    "name": "Next.js authorization",
+    "url": "https://nextjs.org/docs/app/guides/authentication"
+  },
+  "route": {
+    "name": "Route handlers",
+    "url": "https://nextjs.org/docs/app/getting-started/route-handlers"
+  },
+  "prismafilter": {
+    "name": "Prisma Client filters",
+    "url": "https://www.prisma.io/docs/orm/prisma-client/queries/filtering-and-sorting"
+  },
+  "prismamigrate": {
+    "name": "Prisma migrations",
+    "url": "https://www.prisma.io/docs/guides/database/data-migration"
+  },
+  "playwright": {
+    "name": "Playwright",
+    "url": "https://playwright.dev/docs/best-practices"
+  },
+  "asserts": {
+    "name": "Assertions",
+    "url": "https://playwright.dev/docs/test-assertions"
+  },
+  "vercelenv": {
+    "name": "Vercel environments",
+    "url": "https://vercel.com/docs/deployments/environments"
+  },
+  "vercelvars": {
+    "name": "Preview variables",
+    "url": "https://vercel.com/docs/environment-variables"
+  },
+  "nodetest": {
+    "name": "Node test runner",
+    "url": "https://nodejs.org/api/test.html"
+  }
+}

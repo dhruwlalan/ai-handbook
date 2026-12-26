@@ -1,0 +1,95 @@
+[
+  {
+    "title": "Project files and setup",
+    "icon": "folder",
+    "description": "Map the roles of AGENTS.md, SKILL.md and each assistant’s settings.",
+    "lessons": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07"
+    ]
+  },
+  {
+    "title": "Skills, hooks and tools",
+    "icon": "bolt",
+    "description": "Write your first skill, connect an MCP server and delegate a review.",
+    "lessons": [
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ]
+  },
+  {
+    "title": "Plugins in practice",
+    "icon": "blocks",
+    "description": "Compare Graphify and Ponytail, inspect a plugin and choose an integration.",
+    "lessons": [
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ]
+  },
+  {
+    "title": "Working across sessions",
+    "icon": "branch",
+    "description": "Manage context, hand off between assistants and isolate parallel changes.",
+    "lessons": [
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28"
+    ]
+  },
+  {
+    "title": "Full-stack engineering",
+    "icon": "stack",
+    "description": "Trace a UI bug through a JavaScript app, test the fix and plan a release.",
+    "lessons": [
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35"
+    ]
+  },
+  {
+    "title": "Labs and field notes",
+    "icon": "flask",
+    "description": "Solve a date bug in three stages, reuse prompts and plan your practice.",
+    "lessons": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42"
+    ]
+  },
+  {
+    "title": "Quick references",
+    "icon": "bookmark",
+    "description": "Decide which files belong in Git and how much work to delegate.",
+    "lessons": [
+      "A",
+      "B"
+    ]
+  }
+]

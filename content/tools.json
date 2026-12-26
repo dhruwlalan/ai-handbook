@@ -1,0 +1,1198 @@
+{
+  "picks": [
+    1,
+    2,
+    3,
+    12,
+    21,
+    36,
+    41,
+    65
+  ],
+  "legend": {
+    "Both": "The project documents routes for both tools. Features may differ.",
+    "Antigravity": "An Antigravity-specific route. Check App, IDE or CLI support.",
+    "Claude": "A Claude Code route. Other clients may have adapters.",
+    "MCP": "A Model Context Protocol server. Check transport and permissions.",
+    "Skill": "Reusable instructions. Check scripts and host-specific fields.",
+    "Companion": "A separate tool, format or library you can use alongside either host."
+  },
+  "categories": [
+    {
+      "name": "Find the file behind the UI",
+      "desc": "Start here when you can see the bug but have no idea which component owns it.",
+      "example": "For a dropdown bug, capture the trigger and the open panel separately. A Vue Teleport or React portal can put them in different DOM branches.",
+      "tools": [
+        {
+          "title": "Code Inspector",
+          "route": "Companion",
+          "kind": "Dev plugin",
+          "what": "Click a rendered element to open its source in your editor. Works across Vue, React and Next.js.",
+          "note": "Try a dashboard button. Confirm the bundler and editor settings first.",
+          "id": 1,
+          "url": "https://github.com/zh-lx/code-inspector"
+        },
+        {
+          "title": "Vue Grab",
+          "route": "Companion",
+          "kind": "Vue utility",
+          "what": "Copy a selected element’s Vue component hierarchy, paths and markup into a prompt.",
+          "note": "Pick a filter chip. Remove customer text before sharing the snippet.",
+          "id": 2,
+          "url": "https://github.com/m0hill/vue-grab"
+        },
+        {
+          "title": "React Grab",
+          "route": "Companion",
+          "kind": "React utility",
+          "what": "Copy the component stack and source locations behind an element in a React app.",
+          "note": "Select a nested menu item. Include the action that causes the bug.",
+          "id": 3,
+          "url": "https://github.com/aidenybai/react-grab"
+        },
+        {
+          "title": "Vue Inspector",
+          "route": "Companion",
+          "kind": "Vite plugin",
+          "what": "Jump from a Vue 3 element to its source using Vite’s development instrumentation.",
+          "note": "For Vue 3 + Vite. On a Mac, toggle with Command + Shift and click.",
+          "id": 4,
+          "url": "https://github.com/webfansplz/vite-plugin-vue-inspector"
+        },
+        {
+          "title": "element-source",
+          "route": "Companion",
+          "kind": "JS library",
+          "what": "Resolve a DOM node to source metadata. Useful for building your own “copy file path” dev tool.",
+          "note": "Prototype a dev-only overlay. Check source mapping on each framework.",
+          "id": 5,
+          "url": "https://github.com/aidenybai/element-source"
+        },
+        {
+          "title": "Vue DevTools",
+          "route": "Companion",
+          "kind": "DevTools",
+          "what": "Inspect live components, props, events and state when the wrong value reaches the UI.",
+          "note": "Trace who updates the selected ID before asking for an edit.",
+          "id": 6,
+          "url": "https://github.com/vuejs/devtools"
+        },
+        {
+          "title": "Agentation",
+          "route": "Companion",
+          "kind": "React toolbar",
+          "what": "Annotate several UI elements and turn the visual feedback into structured instructions.",
+          "note": "Use on React 18+. Try copied feedback before enabling MCP sync.",
+          "id": 7,
+          "url": "https://github.com/benjitaylor/agentation"
+        },
+        {
+          "title": "React Scan",
+          "route": "Companion",
+          "kind": "Profiler",
+          "what": "See which components rerender while you interact with a slow React screen.",
+          "note": "Open a large table filter. Confirm the costly render in a profiler.",
+          "id": 8,
+          "url": "https://github.com/aidenybai/react-scan"
+        },
+        {
+          "title": "React Doctor",
+          "route": "Companion",
+          "kind": "CLI + skill",
+          "what": "Check a React or Next.js change for issues in effects, state, performance and accessibility.",
+          "note": "Review new findings on one branch. Verify each proposed fix.",
+          "id": 9,
+          "url": "https://github.com/millionco/react-doctor"
+        },
+        {
+          "title": "Next.js DevTools MCP",
+          "route": "MCP",
+          "kind": "Runtime tools",
+          "what": "Read routes, runtime errors and logs from a running Next.js development server.",
+          "note": "Live integration requires Next.js 16+. Skip it on a Next.js 14 app.",
+          "id": 10,
+          "url": "https://github.com/vercel/next-devtools-mcp"
+        }
+      ],
+      "short": "UI to source"
+    },
+    {
+      "name": "Understand a large codebase",
+      "desc": "Pick a search method based on what you know, from a literal string to a cross-service relationship.",
+      "example": "For a helper rename, compare the callers found by your editor with one index. Open actual call sites before changing a shared interface.",
+      "tools": [
+        {
+          "title": "Graphify",
+          "route": "Both",
+          "kind": "Graph + CLI",
+          "what": "Build a queryable graph of code and supporting material. Trace relationships between functions.",
+          "note": "Start code-only. Document processing and hosted graphs have different data flows.",
+          "id": 11,
+          "url": "https://github.com/Graphify-Labs/graphify"
+        },
+        {
+          "title": "GitNexus",
+          "route": "MCP",
+          "kind": "Graph + CLI",
+          "what": "Map symbols, execution paths and dependencies to estimate the impact of a change.",
+          "note": "Use gitnexus analyze --index-only to avoid writing integration files.",
+          "id": 12,
+          "url": "https://github.com/abhigyanpatwari/GitNexus"
+        },
+        {
+          "title": "Serena",
+          "route": "MCP",
+          "kind": "Code tools",
+          "what": "Find declarations and references, then target a symbol for an edit using language tooling.",
+          "note": "Test lookup first. Check language-server support for your file types.",
+          "id": 13,
+          "url": "https://github.com/oraios/serena"
+        },
+        {
+          "title": "Codebase Memory",
+          "route": "MCP",
+          "kind": "Local graph",
+          "what": "Connect application code, docs, configuration and infrastructure in a persistent local graph.",
+          "note": "Trace a route to its deployment config. Refresh after branch changes.",
+          "id": 14,
+          "url": "https://github.com/DeusData/codebase-memory-mcp"
+        },
+        {
+          "title": "grepai",
+          "route": "MCP",
+          "kind": "Search + CLI",
+          "what": "Search by intent when the source uses different names. Also traces callers.",
+          "note": "Try “where are empty filters removed?” Review the embedding provider.",
+          "id": 15,
+          "url": "https://github.com/yoanbernabeu/grepai"
+        },
+        {
+          "title": "Claude Context",
+          "route": "MCP",
+          "kind": "Semantic search",
+          "what": "Retrieve relevant code chunks from an indexed repository using a natural-language query.",
+          "note": "Requires embeddings and a vector store. Review where source content goes.",
+          "id": 16,
+          "url": "https://github.com/zilliztech/claude-context"
+        },
+        {
+          "title": "ast-grep",
+          "route": "Companion",
+          "kind": "CLI",
+          "what": "Match JavaScript by syntax, even when variables or formatting differ across files.",
+          "note": "Find a repeated call pattern. Preview matches before rewriting anything.",
+          "id": 17,
+          "url": "https://github.com/ast-grep/ast-grep"
+        },
+        {
+          "title": "ripgrep",
+          "route": "Companion",
+          "kind": "CLI",
+          "what": "Search a repository for a distinctive string, route or translation key with rg.",
+          "note": "Try the exact UI label first. Ignored and hidden files may be skipped.",
+          "id": 18,
+          "url": "https://github.com/BurntSushi/ripgrep"
+        },
+        {
+          "title": "Dependency Cruiser",
+          "route": "Companion",
+          "kind": "CLI",
+          "what": "Draw import relationships and enforce boundaries between app layers or packages.",
+          "note": "Flag UI modules importing server code. Configure aliases to reduce noise.",
+          "id": 19,
+          "url": "https://github.com/sverweij/dependency-cruiser"
+        },
+        {
+          "title": "Madge",
+          "route": "Companion",
+          "kind": "CLI",
+          "what": "Visualize module imports and find circular dependencies during a refactor.",
+          "note": "Start at one entry point. An import graph cannot prove runtime behavior.",
+          "id": 20,
+          "url": "https://github.com/pahen/madge"
+        }
+      ],
+      "short": "Code navigation"
+    },
+    {
+      "name": "Cut unnecessary context",
+      "desc": "These tools reduce what you send, retrieve narrower evidence or help you avoid another broad search.",
+      "example": "Test the same task with and without one tool. Compare the verified result, time, correction turns and usage. Avoid relying on advertised savings.",
+      "tools": [
+        {
+          "title": "RTK",
+          "route": "Companion",
+          "kind": "CLI proxy",
+          "what": "Shorten repetitive Git, build and test output before it reaches the agent.",
+          "note": "Compare a failing test with raw output. Inspect automatic hooks separately.",
+          "id": 21,
+          "url": "https://github.com/rtk-ai/rtk"
+        },
+        {
+          "title": "Context Mode",
+          "route": "Claude",
+          "kind": "Plugin",
+          "what": "Keep large tool results outside the main conversation and retrieve relevant excerpts.",
+          "note": "Try a verbose build log. Check Node requirements and distinguish the hosted gateway.",
+          "id": 22,
+          "url": "https://github.com/mksglu/context-mode"
+        },
+        {
+          "title": "Caveman",
+          "route": "Skill",
+          "kind": "Response style",
+          "what": "Make routine agent replies shorter with a terse response style. The repo also offers a proxy.",
+          "note": "Try the skill alone. Keep full explanations for migrations and tricky reviews.",
+          "id": 23,
+          "url": "https://github.com/JuliusBrussee/caveman"
+        },
+        {
+          "title": "Repomix",
+          "route": "Companion",
+          "kind": "CLI",
+          "what": "Bundle selected source files into a single structured document an agent can read.",
+          "note": "Include a route and its callers. Exclude secrets, builds and vendor files.",
+          "id": 24,
+          "url": "https://github.com/yamadashy/repomix"
+        },
+        {
+          "title": "Gitingest",
+          "route": "Companion",
+          "kind": "CLI + web",
+          "what": "Convert a repository into a text digest for quick orientation or a focused handoff.",
+          "note": "Try a small public repo. Prefer local processing for private projects.",
+          "id": 25,
+          "url": "https://github.com/coderamp-labs/gitingest"
+        },
+        {
+          "title": "Context7",
+          "route": "MCP",
+          "kind": "Docs lookup",
+          "what": "Retrieve library documentation and code examples to ground answers about an API.",
+          "note": "Give the installed version and one method name. Check version coverage.",
+          "id": 26,
+          "url": "https://github.com/upstash/context7"
+        },
+        {
+          "title": "Grounded Docs",
+          "route": "MCP",
+          "kind": "Local docs",
+          "what": "Index selected documentation versions, GitHub projects and local guides for repeat queries.",
+          "note": "Index one UI library. Check embedding settings and refresh the index on upgrades.",
+          "id": 27,
+          "url": "https://github.com/arabold/docs-mcp-server"
+        },
+        {
+          "title": "QMD",
+          "route": "Companion",
+          "kind": "Local search",
+          "what": "Search Markdown notes, architectural decisions and handoffs without loading every document.",
+          "note": "Index the docs folder first. Exclude private diaries and raw session dumps.",
+          "id": 28,
+          "url": "https://github.com/tobi/qmd"
+        },
+        {
+          "title": "jq",
+          "route": "Companion",
+          "kind": "CLI",
+          "what": "Extract the fields that matter from huge JSON responses, build reports or logs.",
+          "note": "Keep the failing ID and status. Remove personal data before sharing output.",
+          "id": 29,
+          "url": "https://github.com/jqlang/jq"
+        },
+        {
+          "title": "Firecrawl MCP",
+          "route": "MCP",
+          "kind": "Web retrieval",
+          "what": "Retrieve public web pages as structured content when a specific guide is missing locally.",
+          "note": "Constrain the URLs and results. Check service costs and private-data policy.",
+          "id": 30,
+          "url": "https://github.com/firecrawl/firecrawl-mcp-server"
+        }
+      ],
+      "short": "Context & docs"
+    },
+    {
+      "name": "Memory and usage tracking",
+      "desc": "Carry decisions between sessions, recover earlier work and see which tasks consume your allowance.",
+      "example": "Try writing a short Markdown handoff before installing persistent memory. Never treat estimated token costs as your actual subscription bill.",
+      "tools": [
+        {
+          "title": "Planning with Files",
+          "route": "Skill",
+          "kind": "Task notes",
+          "what": "Keep the plan, findings and progress in separate Markdown files across long tasks.",
+          "note": "Have the second host resume from the notes. Verify the current Git diff first.",
+          "id": 31,
+          "url": "https://github.com/OthmanAdi/planning-with-files"
+        },
+        {
+          "title": "Engram",
+          "route": "Both",
+          "kind": "Memory + MCP",
+          "what": "Save searchable decisions in a local SQLite store and reuse them across the two hosts.",
+          "note": "Record one architectural choice. Check what is stored and how to remove it.",
+          "id": 32,
+          "url": "https://github.com/Gentleman-Programming/engram"
+        },
+        {
+          "title": "Claude-Mem",
+          "route": "Claude",
+          "kind": "Memory plugin",
+          "what": "Capture work across coding sessions and bring a condensed index into the next chat.",
+          "note": "Review retention, exclusions and the extra model work before enabling capture.",
+          "id": 33,
+          "url": "https://github.com/thedotmack/claude-mem"
+        },
+        {
+          "title": "CASS",
+          "route": "Companion",
+          "kind": "Session search",
+          "what": "Search locally indexed coding-agent transcripts for a decision, error or prior fix.",
+          "note": "Try an old Claude Code error. Check which other log formats are supported.",
+          "id": 34,
+          "url": "https://github.com/Dicklesworthstone/coding_agent_session_search"
+        },
+        {
+          "title": "Beads",
+          "route": "Companion",
+          "kind": "Issue tracker",
+          "what": "Track tasks and their dependencies so an agent can identify work that is ready to start.",
+          "note": "Use for a multi-step refactor. Check how the project stores and syncs issues.",
+          "id": 35,
+          "url": "https://github.com/gastownhall/beads"
+        },
+        {
+          "title": "ccusage",
+          "route": "Both",
+          "kind": "Usage CLI",
+          "what": "Read local agent data for daily, weekly and session-level usage comparisons.",
+          "note": "Try ccusage claude daily and ccusage antigravity daily. Compare like tasks.",
+          "id": 36,
+          "url": "https://github.com/ccusage/ccusage"
+        },
+        {
+          "title": "Claude HUD",
+          "route": "Claude",
+          "kind": "Status line",
+          "what": "Display Claude Code context usage, active tools and running agents in the terminal.",
+          "note": "Use during a long debugging session to spot unexpected context growth.",
+          "id": 37,
+          "url": "https://github.com/jarrodwatts/claude-hud"
+        },
+        {
+          "title": "ccstatusline",
+          "route": "Claude",
+          "kind": "Status line",
+          "what": "Customize which project, Git, usage and model details appear beneath the prompt.",
+          "note": "Choose this or Claude HUD. Avoid having two tools manage one status line.",
+          "id": 38,
+          "url": "https://github.com/sirmalloc/ccstatusline"
+        },
+        {
+          "title": "Claude Usage Monitor",
+          "route": "Claude",
+          "kind": "Terminal monitor",
+          "what": "Track consumption and estimate when a session may run into a usage limit.",
+          "note": "Use warnings as estimates. Verify actual remaining capacity in Claude.",
+          "id": 39,
+          "url": "https://github.com/Maciek-roboblog/Claude-Code-Usage-Monitor"
+        },
+        {
+          "title": "CodexBar",
+          "route": "Both",
+          "kind": "macOS menu bar",
+          "what": "View Claude and Antigravity usage from the Mac menu bar without switching apps.",
+          "note": "Check each provider’s access method. Antigravity support depends on its CLI.",
+          "id": 40,
+          "url": "https://github.com/steipete/CodexBar"
+        }
+      ],
+      "short": "Memory & usage"
+    },
+    {
+      "name": "Antigravity and cross-tool workflows",
+      "desc": "These projects target Antigravity or help it work alongside Claude Code. Check whether your surface is the IDE, App or agy CLI.",
+      "example": "Try manual handoffs and one-off reviews first. A bridge can send code to both hosts, and an automatic review loop can consume both allowances.",
+      "tools": [
+        {
+          "title": "agy-companion",
+          "route": "Both",
+          "kind": "Claude plugin",
+          "what": "Call the signed-in Antigravity CLI from Claude Code for a second review or delegated task.",
+          "note": "Try /agy:review once. Leave the automatic review gate off to avoid long loops.",
+          "id": 41,
+          "url": "https://github.com/unlikelyzero/agy-companion"
+        },
+        {
+          "title": "agy-hud",
+          "route": "Antigravity",
+          "kind": "CLI status line",
+          "what": "Show context pressure, remaining quota, reset time and agent activity under the CLI prompt.",
+          "note": "Compare the display against the built-in usage view on your version.",
+          "id": 42,
+          "url": "https://github.com/lllopic/agy-hud"
+        },
+        {
+          "title": "Antigravity Usage Monitor",
+          "route": "Antigravity",
+          "kind": "Monitor",
+          "what": "Watch context, token speed and available usage pools across supported Antigravity surfaces.",
+          "note": "Check which metrics your IDE or CLI exposes. Some figures are estimates.",
+          "id": 43,
+          "url": "https://github.com/yuhuan-dev/antigravity-usage-monitor"
+        },
+        {
+          "title": "Agent Lookout",
+          "route": "Both",
+          "kind": "Local dashboard",
+          "what": "See already running sessions and which one needs a decision across the two tools.",
+          "note": "Inspect local log access and macOS app provenance before installing.",
+          "id": 44,
+          "url": "https://github.com/Olanetsoft/agent-lookout"
+        },
+        {
+          "title": "Artifact Manager",
+          "route": "Antigravity",
+          "kind": "Editor extension",
+          "what": "Sync a selected Antigravity conversation’s artifacts with a VS Code workspace.",
+          "note": "Try one disposable folder. Sync is bidirectional. Keep private artifacts out of Git.",
+          "id": 45,
+          "url": "https://github.com/x1t9/ArtificatManagerAntigravityIDE"
+        },
+        {
+          "title": "Supermemory for AG",
+          "route": "Antigravity",
+          "kind": "Memory plugin",
+          "what": "Recall prior work across chats and share a repo’s memory with the matching Claude plugin.",
+          "note": "Review hosted storage, hooks and retention before connecting private code.",
+          "id": 46,
+          "url": "https://github.com/supermemoryai/antigravity-supermemory"
+        },
+        {
+          "title": "Graphify for AG",
+          "route": "Antigravity",
+          "kind": "Hosted plugin",
+          "what": "Search code and callers from an indexed Graphify workspace inside Antigravity.",
+          "note": "Different from the local Graphify CLI. Requires authorization and a hosted index.",
+          "id": 47,
+          "url": "https://github.com/Graphify-Labs/graphify-antigravity"
+        },
+        {
+          "title": "Postman for AG",
+          "route": "Antigravity",
+          "kind": "API plugin",
+          "what": "Inspect Postman collections and environments or evaluate an API from the CLI or IDE.",
+          "note": "Use a sandbox workspace. Watch for secrets and collection changes.",
+          "id": 48,
+          "url": "https://github.com/postmanlabs/postman-antigravity-cli-extension"
+        },
+        {
+          "title": "pstack",
+          "route": "Both",
+          "kind": "Skills + plugin",
+          "what": "Use targeted skills for simplifying generated code, asking better questions and testing.",
+          "note": "Compare its unslop skill with Ponytail on the same small diff.",
+          "id": 49,
+          "url": "https://github.com/backnotprop/pstack"
+        },
+        {
+          "title": "Context Engineering Kit",
+          "route": "Both",
+          "kind": "Workflow bundle",
+          "what": "Explore focused review, planning and specialist-agent instructions for coding tasks.",
+          "note": "Antigravity CLI bundles the collection. Check scope before installing.",
+          "id": 50,
+          "url": "https://github.com/NeoLabHQ/context-engineering-kit"
+        }
+      ],
+      "short": "Antigravity"
+    },
+    {
+      "name": "Plan, implement and review",
+      "desc": "Choose a single development method for a real feature. Keep lightweight review instructions for everyday fixes.",
+      "example": "Give two approaches the same small request. Prefer the one that preserves behavior, finds the existing abstraction and produces a reviewable change.",
+      "tools": [
+        {
+          "title": "Ponytail",
+          "route": "Both",
+          "kind": "Plugin + skills",
+          "what": "Challenge unnecessary code, reuse existing features and review a diff for risk and complexity.",
+          "note": "Try one focused review. The Antigravity CLI adapter lacks Claude’s persistent mode hooks.",
+          "id": 51,
+          "url": "https://github.com/DietrichGebert/ponytail"
+        },
+        {
+          "title": "Karpathy-inspired rules",
+          "route": "Skill",
+          "kind": "Guidelines",
+          "what": "Make assumptions explicit, keep edits narrow and define a verifiable success condition.",
+          "note": "A community interpretation. Merge selected guidance into your existing rules.",
+          "id": 52,
+          "url": "https://github.com/multica-ai/andrej-karpathy-skills"
+        },
+        {
+          "title": "Matt Pocock’s Skills",
+          "route": "Skill",
+          "kind": "Engineering skills",
+          "what": "Stress-test a feature idea with grill-me or capture decisions with grill-with-docs.",
+          "note": "Use before changing a shared API. Keep examples in plain JavaScript.",
+          "id": 53,
+          "url": "https://github.com/mattpocock/skills"
+        },
+        {
+          "title": "Superpowers",
+          "route": "Both",
+          "kind": "Plugin",
+          "what": "Guide design, planning, test-first development, debugging and review as a sequence.",
+          "note": "Try one multi-file feature. Check workflow assumptions about branches and commits.",
+          "id": 54,
+          "url": "https://github.com/obra/superpowers"
+        },
+        {
+          "title": "OpenSpec",
+          "route": "Companion",
+          "kind": "Specification CLI",
+          "what": "Keep a change proposal, requirements and implementation tasks together in the repo.",
+          "note": "Good for changing an existing API. Review generated project files.",
+          "id": 55,
+          "url": "https://github.com/Fission-AI/OpenSpec"
+        },
+        {
+          "title": "GitHub Spec Kit",
+          "route": "Companion",
+          "kind": "Specification CLI",
+          "what": "Turn product requirements into a specification, implementation plan and task list.",
+          "note": "Try on a new module. Compare its artifacts with OpenSpec before adopting one.",
+          "id": 56,
+          "url": "https://github.com/github/spec-kit"
+        },
+        {
+          "title": "BMad Method",
+          "route": "Skill",
+          "kind": "Project workflow",
+          "what": "Coordinate product, architecture and implementation decisions for larger changes.",
+          "note": "Test on a feature with genuine design decisions. Check runtime requirements.",
+          "id": 57,
+          "url": "https://github.com/bmad-code-org/BMAD-METHOD"
+        },
+        {
+          "title": "Compound Engineering",
+          "route": "Both",
+          "kind": "Plugin",
+          "what": "Capture lessons after planning, implementing and reviewing a change so later work can reuse them.",
+          "note": "Try documenting one recurring defect. Remove stale or duplicate guidance.",
+          "id": 58,
+          "url": "https://github.com/EveryInc/compound-engineering-plugin"
+        },
+        {
+          "title": "gstack",
+          "route": "Claude",
+          "kind": "Skill suite",
+          "what": "Use separate planning, engineering review, QA and PR tasks to challenge a proposed change.",
+          "note": "Start with review. Inspect shell hooks and external actions before shipping.",
+          "id": 59,
+          "url": "https://github.com/garrytan/gstack"
+        },
+        {
+          "title": "Plannotator",
+          "route": "Claude",
+          "kind": "Review interface",
+          "what": "Annotate a plan or diff in a local browser and return specific comments to your agent.",
+          "note": "Review a schema proposal before edits. Keep sensitive plans local.",
+          "id": 60,
+          "url": "https://github.com/backnotprop/plannotator"
+        }
+      ],
+      "short": "Planning & review"
+    },
+    {
+      "name": "Framework and design skills",
+      "desc": "Pick one framework skill and a clear design brief. Tell each skill to preserve your JavaScript conventions.",
+      "example": "For an existing dashboard, supply one good reference screen, the current design tokens and the interaction to preserve. Ask for critique before edits.",
+      "tools": [
+        {
+          "title": "Anthony Fu’s Skills",
+          "route": "Skill",
+          "kind": "Vue + tooling",
+          "what": "Reference Vue reactivity, Composition API, Pinia and related frontend tooling during edits.",
+          "note": "Select only relevant skills. Preserve your current package manager and lint setup.",
+          "id": 61,
+          "url": "https://github.com/antfu/skills"
+        },
+        {
+          "title": "Vue Skills",
+          "route": "Skill",
+          "kind": "Vue 3",
+          "what": "Review Vue components, routing and reactivity against a community collection of examples.",
+          "note": "Experimental and often TypeScript-oriented. Request JavaScript and check the result.",
+          "id": 62,
+          "url": "https://github.com/vuejs-ai/skills"
+        },
+        {
+          "title": "Vercel Agent Skills",
+          "route": "Skill",
+          "kind": "React + Next.js",
+          "what": "Review React performance, request waterfalls, composition patterns and UI quality.",
+          "note": "Apply one recommendation to a measured bottleneck. Verify the performance change.",
+          "id": 63,
+          "url": "https://github.com/vercel-labs/agent-skills"
+        },
+        {
+          "title": "Next.js Cache Optimizer",
+          "route": "Skill",
+          "kind": "Next.js",
+          "what": "Find a boundary that blocks useful content and test route navigation or first paint.",
+          "note": "Requires Next.js 16.3+ with Cache Components. Check the linked canary version.",
+          "id": 64,
+          "url": "https://github.com/vercel/next.js/blob/canary/skills/next-cache-components-optimizer/SKILL.md"
+        },
+        {
+          "title": "Impeccable",
+          "route": "Both",
+          "kind": "Design skills",
+          "what": "Critique a generated UI and improve hierarchy, spacing, typography or responsiveness.",
+          "note": "Try critique on a login screen. Keep only the existing sign-in action.",
+          "id": 65,
+          "url": "https://github.com/pbakaus/impeccable"
+        },
+        {
+          "title": "UI UX Pro Max",
+          "route": "Skill",
+          "kind": "Design system",
+          "what": "Explore layout patterns, color sets and type choices for a new visual direction.",
+          "note": "Useful for exploration. Constrain the choices to your brand and accessibility needs.",
+          "id": 66,
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+        },
+        {
+          "title": "DESIGN.md",
+          "route": "Companion",
+          "kind": "Format + CLI",
+          "what": "Give agents a shared record of design tokens, visual rules and the reasons behind them.",
+          "note": "Document an existing button and form. Explicitly reference the file in instructions.",
+          "id": 67,
+          "url": "https://github.com/google-labs-code/design.md"
+        },
+        {
+          "title": "Web Quality Skills",
+          "route": "Skill",
+          "kind": "Web audits",
+          "what": "Ask for a focused review of accessibility, Core Web Vitals and other web quality signals.",
+          "note": "Compare the suggestions with actual measurements from one route.",
+          "id": 68,
+          "url": "https://github.com/addyosmani/web-quality-skills"
+        },
+        {
+          "title": "Addy Osmani’s Skills",
+          "route": "Both",
+          "kind": "Engineering skills",
+          "what": "Use a focused procedure for writing a spec, testing, reviewing or shipping a web change.",
+          "note": "Try a single review skill. Check namespacing against built-in commands.",
+          "id": 69,
+          "url": "https://github.com/addyosmani/agent-skills"
+        },
+        {
+          "title": "Visual Explainer",
+          "route": "Skill",
+          "kind": "HTML reports",
+          "what": "Turn a complicated diff, architecture explanation or plan into a browsable HTML report.",
+          "note": "Map a filter from UI to database. Verify all arrows against real code.",
+          "id": 70,
+          "url": "https://github.com/nicobailon/visual-explainer"
+        }
+      ],
+      "short": "Design & frameworks"
+    },
+    {
+      "name": "Find and manage extensions",
+      "desc": "Use collections as menus. Review the individual skill, scripts and hooks before enabling a bundle.",
+      "example": "For two hosts, compare the resolved paths of a single skill in a fresh chat. A shared Markdown file does not ensure identical permissions or hooks.",
+      "tools": [
+        {
+          "title": "AG Kit",
+          "route": "Antigravity",
+          "kind": "Workspace kit",
+          "what": "Study a complete .agents layout with role definitions, rules, skills, memory and hooks.",
+          "note": "Explore in a scratch copy first. It may overlap your existing .agents setup.",
+          "id": 71,
+          "url": "https://github.com/vudovn/ag-kit"
+        },
+        {
+          "title": "Claude Plugins Official",
+          "route": "Claude",
+          "kind": "Plugin directory",
+          "what": "Browse Anthropic’s managed directory and inspect the files behind a plugin.",
+          "note": "Check publisher, commands and connected services. Start with one plugin.",
+          "id": 72,
+          "url": "https://github.com/anthropics/claude-plugins-official"
+        },
+        {
+          "title": "Anthropic Skills",
+          "route": "Skill",
+          "kind": "Example library",
+          "what": "Read working SKILL.md examples, including skill creation, frontend design and web testing.",
+          "note": "Read helper scripts and per-skill licenses. Some examples use Python.",
+          "id": 73,
+          "url": "https://github.com/anthropics/skills"
+        },
+        {
+          "title": "Skills CLI",
+          "route": "Companion",
+          "kind": "Skill manager",
+          "what": "Discover, list and install individual skills from source repositories for selected agents.",
+          "note": "Inspect the target path, scope and selected skills before accepting changes.",
+          "id": 74,
+          "url": "https://github.com/vercel-labs/skills"
+        },
+        {
+          "title": "Skillshare",
+          "route": "Companion",
+          "kind": "Sync CLI",
+          "what": "Manage shared skills from one source and sync them into multiple target directories.",
+          "note": "Review a dry run. Back up hand-edited rules before the first sync.",
+          "id": 75,
+          "url": "https://github.com/runkids/skillshare"
+        },
+        {
+          "title": "skills-ref",
+          "route": "Companion",
+          "kind": "Validator",
+          "what": "Validate a skill folder’s metadata and read its properties in a predictable format.",
+          "note": "Test one SKILL.md locally. Valid syntax does not prove useful activation.",
+          "id": 76,
+          "url": "https://github.com/agentskills/agentskills/blob/main/skills-ref/README.md"
+        },
+        {
+          "title": "Agentic Awesome Skills",
+          "route": "Both",
+          "kind": "Skill catalog",
+          "what": "Search a broad collection previously called Antigravity Awesome Skills.",
+          "note": "Browse by specific task. Read each selected skill and its dependencies.",
+          "id": 77,
+          "url": "https://github.com/sickn33/agentic-awesome-skills"
+        },
+        {
+          "title": "Plugins by wshobson",
+          "route": "Both",
+          "kind": "Plugin collection",
+          "what": "Browse specialist agents, skills and commands with adapters for multiple hosts.",
+          "note": "Pick a frontend or testing specialist. Check its effective tool permissions.",
+          "id": 78,
+          "url": "https://github.com/wshobson/agents"
+        },
+        {
+          "title": "ECC",
+          "route": "Both",
+          "kind": "Configuration kit",
+          "what": "Explore linked rules, skills, hooks and memory patterns for a team workflow.",
+          "note": "Antigravity support is partial. Port only reviewed parts that solve a real issue.",
+          "id": 79,
+          "url": "https://github.com/affaan-m/ECC"
+        },
+        {
+          "title": "Claude Code Showcase",
+          "route": "Claude",
+          "kind": "Example repo",
+          "what": "See how a real project can organize Claude skills, agents, hooks and automation.",
+          "note": "Compare one configuration file with yours. Avoid copying assumptions wholesale.",
+          "id": 80,
+          "url": "https://github.com/ChrisWiles/claude-code-showcase"
+        }
+      ],
+      "short": "Skills & plugins"
+    },
+    {
+      "name": "Browser automation and tests",
+      "desc": "Use an agent to explore a symptom, then turn its finding into a repeatable assertion that can run in CI.",
+      "example": "For a keyboard bug, open the control, press Escape and assert the trigger has focus. A screenshot alone cannot establish focus behavior.",
+      "tools": [
+        {
+          "title": "Playwright CLI",
+          "route": "Companion",
+          "kind": "Browser CLI",
+          "what": "Drive a browser from the terminal, inspect elements and record actions for test code.",
+          "note": "Try one short reproduction. Keep browser state separate from personal accounts.",
+          "id": 81,
+          "url": "https://github.com/microsoft/playwright-cli"
+        },
+        {
+          "title": "Playwright MCP",
+          "route": "MCP",
+          "kind": "Browser server",
+          "what": "Give an agent interactive browser control through structured page snapshots.",
+          "note": "Use for exploratory debugging. Large page snapshots can fill the conversation.",
+          "id": 82,
+          "url": "https://github.com/microsoft/playwright-mcp"
+        },
+        {
+          "title": "Chrome DevTools MCP",
+          "route": "MCP",
+          "kind": "Browser server",
+          "what": "Inspect network requests, console errors and performance traces from Chrome.",
+          "note": "Trace one slow click in a test profile. Redact private URLs and request details.",
+          "id": 83,
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+        },
+        {
+          "title": "agent-browser",
+          "route": "Companion",
+          "kind": "Browser CLI",
+          "what": "Use compact snapshots and element references to automate multi-step browser checks.",
+          "note": "Try a modal flow. Refresh element references when the page changes.",
+          "id": 84,
+          "url": "https://github.com/vercel-labs/agent-browser"
+        },
+        {
+          "title": "Playwright",
+          "route": "Companion",
+          "kind": "Test framework",
+          "what": "Save an agent’s reproduction as a browser regression test that runs across engines.",
+          "note": "Test the critical path and one failure. Prefer stable role-based locators.",
+          "id": 85,
+          "url": "https://github.com/microsoft/playwright"
+        },
+        {
+          "title": "Cypress",
+          "route": "Companion",
+          "kind": "Test framework",
+          "what": "Reuse an existing Cypress suite for end-to-end flows and component interactions.",
+          "note": "Add a regression to the existing project before considering a second runner.",
+          "id": 86,
+          "url": "https://github.com/cypress-io/cypress"
+        },
+        {
+          "title": "Vitest",
+          "route": "Companion",
+          "kind": "Test runner",
+          "what": "Run focused JavaScript tests for helpers, composables and component behavior.",
+          "note": "Ask for one failing boundary test before editing a date or pagination helper.",
+          "id": 87,
+          "url": "https://github.com/vitest-dev/vitest"
+        },
+        {
+          "title": "Mock Service Worker",
+          "route": "Companion",
+          "kind": "API mocks",
+          "what": "Simulate API responses at the network boundary to test slow, empty or failed requests.",
+          "note": "Resolve two requests out of order to expose stale UI. Keep one real integration test.",
+          "id": 88,
+          "url": "https://github.com/mswjs/msw"
+        },
+        {
+          "title": "axe-core",
+          "route": "Companion",
+          "kind": "Accessibility engine",
+          "what": "Automate checks for common accessibility defects in a rendered page or component.",
+          "note": "Test a modal when open. Also check keyboard and screen-reader behavior manually.",
+          "id": 89,
+          "url": "https://github.com/dequelabs/axe-core"
+        },
+        {
+          "title": "Storybook",
+          "route": "Companion",
+          "kind": "Component workshop",
+          "what": "Render isolated component states for visual review, documentation and interaction testing.",
+          "note": "Create loading, error and overflow stories for the same dropdown.",
+          "id": 90,
+          "url": "https://github.com/storybookjs/storybook"
+        }
+      ],
+      "short": "Browser & testing"
+    },
+    {
+      "name": "Connect services and APIs",
+      "desc": "Connect one service only when it gives the agent information or actions the local repository lacks.",
+      "example": "Start with a test account, a non-production database and read-only access where possible. Review what leaves the machine and which operations can write.",
+      "tools": [
+        {
+          "title": "GitHub MCP",
+          "route": "MCP",
+          "kind": "GitHub server",
+          "what": "Read issues, changed files and review history without pasting whole pull requests into chat.",
+          "note": "Scope access to the intended repo. Begin with a read-only review.",
+          "id": 91,
+          "url": "https://github.com/github/github-mcp-server"
+        },
+        {
+          "title": "Neon MCP",
+          "route": "MCP",
+          "kind": "Database server",
+          "what": "Work with Neon projects, database branches, queries and migrations through an agent.",
+          "note": "Use a disposable branch. Verify the selected database before allowing writes.",
+          "id": 92,
+          "url": "https://github.com/neondatabase/mcp-server-neon"
+        },
+        {
+          "title": "Prisma MCP",
+          "route": "MCP",
+          "kind": "Database tools",
+          "what": "Expose supported local Prisma development workflows or remote management tools.",
+          "note": "Pick the local developer path for an existing project. Review each migration action.",
+          "id": 93,
+          "url": "https://github.com/prisma/mcp"
+        },
+        {
+          "title": "Supabase MCP",
+          "route": "MCP",
+          "kind": "Backend server",
+          "what": "Inspect a Supabase project’s schema and development context through MCP.",
+          "note": "Useful if you use Supabase. Restrict the project and prefer read-only mode.",
+          "id": 94,
+          "url": "https://github.com/supabase/mcp"
+        },
+        {
+          "title": "Sentry Toolkit",
+          "route": "MCP",
+          "kind": "Errors + CLI",
+          "what": "Bring issue details and debugging context from Sentry into a coding session.",
+          "note": "Start with one sanitized error. Review whether event data contains user information.",
+          "id": 95,
+          "url": "https://github.com/getsentry/toolkit"
+        },
+        {
+          "title": "Vercel Plugin",
+          "route": "Claude",
+          "kind": "Deployment plugin",
+          "what": "Bring Vercel project guidance, deployment context and MCP tools into Claude Code.",
+          "note": "Read a failed preview build first. Confirm the team, telemetry and write access.",
+          "id": 96,
+          "url": "https://github.com/vercel/vercel-plugin"
+        },
+        {
+          "title": "Figma MCP",
+          "route": "MCP",
+          "kind": "Official guide",
+          "what": "Connect selected Figma designs and component details to an implementation request.",
+          "note": "This repo is the setup guide. Check account permissions and tool limits.",
+          "id": 97,
+          "url": "https://github.com/figma/mcp-server-guide"
+        },
+        {
+          "title": "Bruno",
+          "route": "Companion",
+          "kind": "API client",
+          "what": "Keep reproducible HTTP request collections in your repo for manual or automated API checks.",
+          "note": "Create one success and one rejection case. Keep credentials out of version control.",
+          "id": 98,
+          "url": "https://github.com/usebruno/bruno"
+        },
+        {
+          "title": "MCP Inspector",
+          "route": "Companion",
+          "kind": "Test utility",
+          "what": "Inspect a server’s advertised tools and exercise calls outside a full coding session.",
+          "note": "Try a known read operation. Inspect the server command before launching it.",
+          "id": 99,
+          "url": "https://github.com/modelcontextprotocol/inspector"
+        },
+        {
+          "title": "MCPorter",
+          "route": "Companion",
+          "kind": "CLI",
+          "what": "Discover and call MCP tools from the terminal to reproduce what an agent tried to do.",
+          "note": "Use a harmless query to distinguish a server issue from host configuration.",
+          "id": 100,
+          "url": "https://github.com/openclaw/mcporter"
+        }
+      ],
+      "short": "APIs & services"
+    },
+    {
+      "name": "Git, parallel work and PRs",
+      "desc": "Isolate changes before running multiple writers. Review both the code and the commands an agent wants to run.",
+      "example": "Use two worktrees for independent tasks, with separate ports and test data. For a single bug, one writer and a read-only reviewer are usually enough.",
+      "tools": [
+        {
+          "title": "Worktrunk",
+          "route": "Companion",
+          "kind": "Worktree CLI",
+          "what": "Create, switch and manage Git worktrees when agents work on independent branches.",
+          "note": "Try one parallel UI experiment. Inspect setup hooks and cleanup behavior.",
+          "id": 101,
+          "url": "https://github.com/max-sixty/worktrunk"
+        },
+        {
+          "title": "Claude Squad",
+          "route": "Claude",
+          "kind": "Terminal manager",
+          "what": "Manage several Claude Code sessions in separate workspaces from a terminal interface.",
+          "note": "Give each session one task. Watch total usage and avoid shared mutable data.",
+          "id": 102,
+          "url": "https://github.com/smtg-ai/claude-squad"
+        },
+        {
+          "title": "Vibe Kanban",
+          "route": "Claude",
+          "kind": "Task board",
+          "what": "Track agent tasks, inspect changes and send review feedback from a board.",
+          "note": "Useful for multiple features. Check workspace and account requirements.",
+          "id": 103,
+          "url": "https://github.com/BloopAI/vibe-kanban"
+        },
+        {
+          "title": "Lazygit",
+          "route": "Companion",
+          "kind": "Git interface",
+          "what": "Review changed files, stage selected hunks and split mixed agent edits into clean commits.",
+          "note": "Inspect untracked files and lockfiles before staging a large change.",
+          "id": 104,
+          "url": "https://github.com/jesseduffield/lazygit"
+        },
+        {
+          "title": "delta",
+          "route": "Companion",
+          "kind": "Diff viewer",
+          "what": "Read syntax-highlighted diffs, including side-by-side views for code review.",
+          "note": "Use when plain Git output makes a refactor difficult to follow.",
+          "id": 105,
+          "url": "https://github.com/dandavison/delta"
+        },
+        {
+          "title": "Difftastic",
+          "route": "Companion",
+          "kind": "Structural diff",
+          "what": "Compare syntax trees to distinguish meaningful code edits from formatting changes.",
+          "note": "Pair with a text diff when whitespace, strings or unsupported syntax matter.",
+          "id": 106,
+          "url": "https://github.com/Wilfred/difftastic"
+        },
+        {
+          "title": "GitHub CLI",
+          "route": "Companion",
+          "kind": "CLI",
+          "what": "Read pull requests, issues and failing workflow runs directly in your terminal.",
+          "note": "Try gh pr diff on a PR branch. Confirm the active GitHub account first.",
+          "id": 107,
+          "url": "https://github.com/cli/cli"
+        },
+        {
+          "title": "Claude Code Action",
+          "route": "Claude",
+          "kind": "GitHub Action",
+          "what": "Run Claude Code on selected GitHub issues and pull requests using workflow triggers.",
+          "note": "Limit permissions, trusted triggers and spend. Keep privileged jobs away from untrusted code.",
+          "id": 108,
+          "url": "https://github.com/anthropics/claude-code-action"
+        },
+        {
+          "title": "Lefthook",
+          "route": "Companion",
+          "kind": "Git hooks",
+          "what": "Run fast checks at Git events regardless of which tool made the change.",
+          "note": "Keep existing Husky hooks if they work. Avoid duplicating lint and test runs.",
+          "id": 109,
+          "url": "https://github.com/evilmartians/lefthook"
+        },
+        {
+          "title": "git-cliff",
+          "route": "Companion",
+          "kind": "Release CLI",
+          "what": "Create draft release notes from filtered Git history and commit conventions.",
+          "note": "Review user-visible wording and remove internal references before publishing.",
+          "id": 110,
+          "url": "https://github.com/orhun/git-cliff"
+        }
+      ],
+      "short": "Git & parallel work"
+    },
+    {
+      "name": "Keep generated changes in check",
+      "desc": "Use repeatable checks to tell whether a change made the project easier to maintain, smaller or faster.",
+      "example": "Give the agent the exact failing check and the smallest relevant file. Keep a baseline so it can distinguish existing debt from a new regression.",
+      "tools": [
+        {
+          "title": "Knip",
+          "route": "Companion",
+          "kind": "Code analysis",
+          "what": "Detect unused exports, files and dependencies after a refactor or library migration.",
+          "note": "Review dynamic imports and framework entry points before deleting anything.",
+          "id": 111,
+          "url": "https://github.com/webpro-nl/knip"
+        },
+        {
+          "title": "Biome",
+          "route": "Companion",
+          "kind": "Linter + formatter",
+          "what": "Apply consistent JavaScript linting and formatting to human and agent changes.",
+          "note": "Trial one package. Check Vue file support and existing rule coverage first.",
+          "id": 112,
+          "url": "https://github.com/biomejs/biome"
+        },
+        {
+          "title": "jscpd",
+          "route": "Companion",
+          "kind": "Duplication check",
+          "what": "Identify repeated code blocks an agent may have copied instead of reusing a helper.",
+          "note": "Check if duplicates have the same responsibility before merging them.",
+          "id": 113,
+          "url": "https://github.com/kucherenko/jscpd"
+        },
+        {
+          "title": "Size Limit",
+          "route": "Companion",
+          "kind": "Bundle budget",
+          "what": "Set a measurable size or performance budget for a library or app change.",
+          "note": "Compare a new dependency with the existing build and set a realistic threshold.",
+          "id": 114,
+          "url": "https://github.com/ai/size-limit"
+        },
+        {
+          "title": "Rollup Visualizer",
+          "route": "Companion",
+          "kind": "Bundle map",
+          "what": "See which modules and dependencies account for a large build chunk.",
+          "note": "Inspect a heavy chart route. Match the plugin version to your bundler.",
+          "id": 115,
+          "url": "https://github.com/btd/rollup-plugin-visualizer"
+        },
+        {
+          "title": "Lighthouse CI",
+          "route": "Companion",
+          "kind": "Quality checks",
+          "what": "Automate Lighthouse runs and enforce agreed thresholds across pull requests.",
+          "note": "Repeat runs under similar conditions. Investigate regressions before blaming a diff.",
+          "id": 116,
+          "url": "https://github.com/GoogleChrome/lighthouse-ci"
+        },
+        {
+          "title": "Vite Plugin Inspect",
+          "route": "Companion",
+          "kind": "Vite plugin",
+          "what": "Inspect how individual Vite plugins transform modules during development or builds.",
+          "note": "Check a Vue transform before adding another plugin. Keep reports private.",
+          "id": 117,
+          "url": "https://github.com/made-in-common/vite-plugin-inspect"
+        },
+        {
+          "title": "Vite Plugin Checker",
+          "route": "Companion",
+          "kind": "Vite plugin",
+          "what": "Surface supported lint and validation errors while the dev server is running.",
+          "note": "Choose checks that already exist in your JS project. Keep the CI command too.",
+          "id": 118,
+          "url": "https://github.com/fi3ework/vite-plugin-checker"
+        },
+        {
+          "title": "Portless",
+          "route": "Companion",
+          "kind": "Local proxy",
+          "what": "Give each app or worktree a stable local URL so browser checks hit the intended server.",
+          "note": "Review HTTPS trust changes first. Use the HTTP option if TLS is unnecessary.",
+          "id": 119,
+          "url": "https://github.com/vercel-labs/portless"
+        },
+        {
+          "title": "Gitleaks",
+          "route": "Companion",
+          "kind": "Secret scanner",
+          "what": "Check changes for accidentally committed API tokens or other credentials.",
+          "note": "Redact findings. If a real secret was exposed, revoke or rotate it.",
+          "id": 120,
+          "url": "https://github.com/gitleaks/gitleaks"
+        }
+      ],
+      "short": "Code quality"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daybook debugging lab · AI Handbook</title>
+<meta name="description" content="A hands-on three-part exercise with a local JavaScript app.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+<script>try{if(localStorage.getItem('ai-handbook.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="./assets/style.css">
+<script defer src="./assets/index-data.js"></script>
+<script defer src="./assets/site.js"></script>
+</head>
+<body data-root="./" data-page="labs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap top-row">
+<a href="./index.html" class="brand"><img src="./assets/logo.svg" width="34" height="34" alt="">AI Handbook</a>
+<nav id="navigation" aria-label="Primary"><a href="./index.html">Overview</a><a href="./handbook.html">Handbook</a><a href="./toolbox.html">Toolbox</a><a href="./prompts.html">Prompts</a><a href="./labs.html" aria-current="page">Labs</a></nav>
+<div class="actions enhanced">
+<button id="open-search" class="search-trigger" aria-label="Search site"><svg class="i i-search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
+<button id="theme" class="bare" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="i i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/></svg><svg class="i i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M17 12A5 5 0 1 1 7 12a5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<button id="menu" class="bare" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><svg class="i i-menu" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></div></header>
+<main id="main" class="wrap"><div class="intro"><div class="eyebrow"><i></i>Daybook · JavaScript lab</div><h1>The midnight bug</h1><p>One diary entry appears on two different days. Trace it from the UI to a Node server and decide where the first incorrect value appears.</p></div>
+<div class="lab-intro"><a class="btn" href="downloads/daybook-practice-kit.zip" download><svg class="i i-download" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg> Download practice kit</a><span>ZIP · Node 22+ and npm · Synthetic data</span></div>
+<div class="lab-cols">
+<section><h2>Set up locally</h2><p>Extract the kit and open its <code>lab/</code> directory as your workspace. Run these commands one by one from inside that directory.</p>
+<div class="snippet"><div class="snippet-bar"><span>Terminal</span><button class="copy enhanced"><svg class="i i-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 1"/></svg><span>Copy</span></button></div><pre tabindex="0"><code data-copy>npm run check:skills
+npm test
+npm run challenge</code></pre></div>
+<p>Expect four passing baseline tests and two failing challenge tests. They reproduce the bug. Keep the original assertions intact.</p>
+<div class="snippet"><div class="snippet-bar"><span>Terminal</span><button class="copy enhanced"><svg class="i i-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 1"/></svg><span>Copy</span></button></div><pre tabindex="0"><code data-copy>npm start</code></pre></div>
+<p>Open <code>http://127.0.0.1:4173</code> on your computer. Compare the entries for May 10 and May 11, 2026. Stop the server with Ctrl+C and restart it after changes.</p></section>
+<section><h2>Follow the investigation</h2><div class="lab-links"><a data-ref="36" href="lessons/36.html"><small>Step 01</small><h3>Reproduce the midnight bug <svg class="i i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>Is the API already returning the duplicate?</p></a><a data-ref="37" href="lessons/37.html"><small>Step 02</small><h3>Fix the date filter <svg class="i i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>Change the comparison and run both test suites.</p></a><a data-ref="38" href="lessons/38.html"><small>Step 03</small><h3>Review with the second tool <svg class="i i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>Ask the other assistant to find a counterexample.</p></a></div></section>
+</div>
+<section class="kit-info"><h2>What’s in the kit?</h2><p>The app runs locally with the Node standard library. Inside you’ll find four skills for both assistants, a project guide, a handoff template, optional plugin and hook examples, and an answer key outside the lab. Read the kit’s README before enabling anything.</p><a class="text-link" href="lessons/09.html">How skills work <svg class="i i-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section></main>
+<footer><div class="wrap footer-row"><a href="./index.html" class="brand"><img src="./assets/logo.svg" width="34" height="34" alt="">AI Handbook</a><p>JavaScript edition <span>·</span> December 2026</p><a href="#top">Back to top <svg class="i i-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></footer>
+<dialog id="search-box" aria-label="Search the handbook">
+<div class="query-line"><svg class="i i-search" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input id="query" type="search" placeholder="Search lessons, prompts and tools" aria-label="Search lessons, prompts and tools" autocomplete="off" autofocus><button class="bare" id="close-search" aria-label="Close search"><svg class="i i-x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>
+<div id="result-label" role="status"></div><div id="results"></div>
+<div class="hint">↑ ↓ Move <span>↵ Open</span><span>Esc Close</span></div>
+</dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+</body></html>

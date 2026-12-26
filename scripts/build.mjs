@@ -1,0 +1,200 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+import {layout,icon,esc,inline,slug,num,copyButton,snippet,cap,download,sideLink} from './ui.mjs'
+
+process.chdir(fileURLToPath(new URL('..',import.meta.url)))
+const read=path=>readFileSync('content/'+path,'utf8').trim()
+const json=path=>JSON.parse(read(path+'.json'))
+const save=(path,html)=>writeFileSync('docs/'+path,html+'\n')
+mkdirSync('docs/lessons',{recursive:true})
+const chapters=json('chapters'), sources=json('sources'), db=json('tools')
+const tools=db.categories.flatMap(g=>g.tools)
+const prompts=[],lessons=[],index=[]
+const titleMap={
+ '07':['Trace a button through the lab'],
+ '08':['Restore keyboard focus','Plan a full-stack change'],
+ '14':['Ask a specialist to inspect the API'],
+ '20':['Review Vue 3 reactivity'],
+ '25':['Compress a debugging session'],
+ '26':['Resume work from a handoff'],
+ '30':['Test out-of-order responses'],
+ '32':['Plan a Prisma migration'],
+ '33':['Isolate a bug before editing'],
+ '35':['Review a change before release'],
+ '36':['Reproduce the midnight bug'],
+ '37':['Fix the boundary without changing tests'],
+ '38':['Review the fix with a second agent']
+}
+const lessonURL=(id)=>'lessons/'+id.toLowerCase()+'.html'
+const toolURL=t=>'toolbox.html#tool-'+t.id
+const toolName=t=>t.url.split('github.com/')[1].split('/').slice(0,2).join('/')
+const kitLink='downloads/daybook-practice-kit.zip'
+const promptCard=(p,library=false)=>`<div id="${p.key}" class="prompt${library?' library-card':''}">
+  <div class="ptop">${library?`<a href="${p.url}">Lesson ${p.id} ${icon('external',14)}</a>`:`<span>${icon('prompt',16)} Prompt</span>`}${copyButton}</div>
+  ${library?`<h2>${esc(p.title)}</h2>`:''}<blockquote data-copy>${esc(p.text)}</blockquote>
+</div>`
+
+// The limited Markdown dialect keeps commands verbatim and escapes embedded HTML.
+function parseLesson(id,chapter){
+  const rows=read('lessons/'+id+'.md').split(/\r?\n/)
+  const title=rows[0].slice(2), refs=rows[2].match(/^<!-- sources (.+) -->$/)[1].split(' ')
+  const lead=rows[4], url=lessonURL(id)
+  const html=[]
+  let heading=title, pi=0, cursor=5, answer=false
+  while(cursor<rows.length){
+    const line=rows[cursor++]
+    if(!line)continue
+    if(line.startsWith('~~~')){
+      const lines=[]
+      while(cursor<rows.length&&rows[cursor]!=='~~~')lines.push(rows[cursor++])
+      if(cursor===rows.length)throw new Error('Unclosed snippet in '+id)
+      cursor++
+      html.push(snippet(lines.join('\n'),line.slice(3)))
+    }else if(line.startsWith('|')){
+      const table=[line]
+      while(rows[cursor]?.startsWith('|'))table.push(rows[cursor++])
+      const cells=(r,tag)=>'<tr>'+r.slice(1,-1).split('|').map((x,i)=>`<${tag}${tag==='th'?' scope="col"':''}>${inline(x.trim())}</${tag}>`).join('')+'</tr>'
+      html.push(`<div class="table-wrap" tabindex="0"><table><thead>${cells(table[0],'th')}</thead><tbody>${table.slice(2).map(r=>cells(r,'td')).join('')}</tbody></table></div>`)
+    }else if(line.startsWith('> [!TIP] ')){
+      html.push(`<aside class="tip"><h3>${icon('bulb')} ${esc(line.slice(9))}</h3><p>${inline(rows[cursor++].slice(2))}</p></aside>`)
+    }else if(line.startsWith('> ')){
+      const p={title:titleMap[id]?.[pi]||heading,key:'prompt-'+id+'-'+(++pi),text:line.slice(2),id,url}
+      html.push(promptCard(p));prompts.push(p)
+    }else if(line.startsWith('## ')){
+      heading=line.slice(3)
+      if(id==='37'&&heading==='Answer and rationale'){
+        answer=true
+        html.push('<details class="answer"><summary>Reveal the answer and rationale</summary>')
+      }else html.push(`<h2 id="${slug(heading)}">${esc(heading)}</h2>`)
+    }else html.push('<p>'+inline(line)+'</p>')
+  }
+  if(answer)html.push('</details>')
+  const text=rows.slice(4).join(' ').replace(/[\s|#~*>`]+/g,' ')
+  return {id,url,title,refs,lead,html:html.join('\n'),chapter,text,mins:Math.max(1, Math.ceil(text.split(' ').length/190))}
+}
+for(const [n,ch] of chapters.entries()){
+  ch.items=ch.lessons.map(id=>parseLesson(id,n))
+  lessons.push(...ch.items)
+}
+const regular=lessons.filter(l=>/^\d+$/.test(l.id))
+const lesson=id=>lessons.find(l=>l.id===id)
+const lessonKind=l=>regular.includes(l)?'Lesson '+l.id:'Reference '+l.id
+const byChapter=(c,i)=>`<div class="chapter-icon tint-${i}">${icon(c.icon,23)}</div>`
+const labels=chapters.map((ch,i)=>i===chapters.length-1?'Appendix':'Chapter '+num(i+1))
+const toc=(l,root='',active='')=>`<a class="toc-link" data-ref="${l.id}" href="${root}${l.url}"${active===l.id?' aria-current="page"':''}><span>${l.id}</span> ${esc(l.title)}${icon('check',15)}</a>`
+const progress=`<div class="progress enhanced"><div><b>Reading progress</b> <span id="read-num"></span></div><progress id="read-bar" max="${regular.length}" value="0"></progress></div>`
+const kitBanner=`<div class="kit-banner">${icon('flask',22)}<div><strong>Daybook practice kit</strong><div>Node 22+ · Includes the lab, example skills and templates.</div></div><a class="text-link" href="../${kitLink}" download>${icon('download',16)} Download</a></div>`
+const pairs={'02':[71,80],'09':[73,76],'13':[99,100],'16':[11,47],'17':[12,13,15],'18':[51,49],'19':[54,55,56],'20':[61,62,63,65],'21':[26,82,83],'23':[120],'24':[21,36,37],'25':[31,32],'26':[41,44],'27':[101,119],'28':[108,109],'29':[1,2,3,4],'30':[6,8,88],'31':[93,98],'32':[92,93],'33':[83,95],'34':[85,86,89],'35':[96,107]}
+const neighbor=(l,back=false)=>`<a class="neighbor" href="${l?'../'+l.url:'../handbook.html'}"><small>${back?icon('back',16)+' Previous':'Next '+icon('arrow',16)}</small><strong>${esc(l?.title||'All lessons')}</strong></a>`
+for(const [i,l] of lessons.entries()){
+  const ch=chapters[l.chapter]
+  const side=chapters.map((c,n)=>`<details${l.chapter===n?' open':''}><summary>${icon(c.icon,16)} <span>${esc(c.title)}</span> ${icon('down',15)}</summary>${c.items.map(t=>toc(t,'../',l.id)).join('')}</details>`).join('')
+  const sourcesList=l.refs.map(k=>`<a href="${esc(sources[k].url)}" target="_blank" rel="noopener noreferrer">${esc(sources[k].name)} ${icon('external',14)}</a>`).join('')
+  const related=(pairs[l.id]||[]).map(id=>tools.find(t=>t.id===id)).filter(Boolean)
+  const content=`<div class="reader">
+  <aside class="rail">
+    <button id="rail-toggle" aria-expanded="false" aria-controls="contents" class="enhanced">${icon('list')} All chapters ${icon('down')}</button>
+    <div id="contents"><a class="all-back" href="../handbook.html">${icon('back',16)} All lessons</a>${progress}${side}</div>
+  </aside>
+  <article class="article">
+    <div class="article-top"><a href="../handbook.html#chapter-${l.chapter+1}">${esc(ch.title)}</a> ${icon('next',14)} ${lessonKind(l)}</div>
+    <h1>${esc(l.title)}</h1>
+    <p class="lead">${inline(l.lead)}</p>
+    <div class="article-actions"><span>${icon('clock',15)} ${l.mins} min read</span>${regular.includes(l)?`<button class="mark enhanced" aria-pressed="false">${icon('check',16)} <span>Mark complete</span></button>`:''}</div>
+${['36','37','38','22'].includes(l.id)?kitBanner:''}
+    <div class="prose">${l.html}</div>
+${['04','07','09','10','11','12','14','26','28','41'].includes(l.id)?kitBanner:''}
+${related.length?`<section class="sources"><h2>Related tools</h2>${related.map(t=>`<a href="../${toolURL(t)}">${esc(t.title)} ${icon('arrow',15)}</a>`).join('')}</section>`:''}
+    <section class="sources"><h2>Sources and further reading</h2>${sourcesList}</section>
+    <nav aria-label="Lesson navigation" class="pager">${neighbor(lessons[i-1],true)}${neighbor(lessons[i+1])}</nav>
+  </article></div>`
+  save(l.url,layout('handbook',l.title,l.lead,content,l))
+  index.push({type:lessonKind(l),name:l.title,path:l.url,text:l.text})
+}
+const chapterCards=chapters.slice(0,-1).map((c,i)=>`<a class="chapter-card" href="handbook.html#chapter-${i+1}">
+  <div class="card-top">${byChapter(c,i)}<small>${labels[i]}</small>${icon('arrow',19)}</div>
+  <h3>${esc(c.title)}</h3><p>${esc(c.description)}</p>
+</a>`).join('')
+const featured=[11,51,1,21].map(id=>tools.find(t=>t.id===id)).filter(Boolean)
+const home=`<section class="hero">
+  <div class="hero-title">${cap('JavaScript edition')}
+    <h1>The full-stack<br>AI handbook<span>.</span></h1>
+    <p>Use Antigravity and Claude Code to navigate a codebase, build features and verify changes across the stack.</p>
+    <div class="cta"><a class="btn" id="start" href="${lessons[0].url}"><span>Start reading</span> ${icon('arrow')}</a><a class="btn secondary" href="toolbox.html">${icon('bag')} Explore ${tools.length} tools</a></div>
+  </div>
+  <img class="art" width="620" height="448" src="assets/stack.svg" alt="A stack of code layers connected to a terminal, a Git branch and a passing check">
+</section>
+<section class="home-section">
+  <div class="section-head"><div><h2>Browse the handbook</h2><p>${regular.length} lessons across ${chapters.length-1} chapters, plus two quick references.</p></div>${sideLink('handbook.html','All lessons')}</div>
+  <div class="chapter-grid">${chapterCards}</div>
+</section>
+<section class="home-section">
+  <div class="section-head"><div><h2>Inside the toolbox</h2><p>Find a tool for the next task on your list.</p></div>${sideLink('toolbox.html','All tools')}</div>
+  <div class="feature-list">${featured.map(t=>`<a href="${toolURL(t)}"><strong>${esc(t.title)}</strong><span>${esc(t.what)}</span>${icon('arrow')}</a>`).join('')}</div>
+</section>
+<section class="home-lab"><div>${cap('Hands-on lab')}<h2>Why does midnight appear twice?</h2><p>Debug a JavaScript date filter, write a regression test and ask a second assistant to review the fix.</p></div>${sideLink('labs.html','Try the lab')}</section>`
+save('index.html',layout('index','Full-stack development','A practical JavaScript handbook for Antigravity and Claude Code. Read the lessons, explore the toolbox or try the Daybook debugging lab.',home))
+const intro=(kicker,title,text)=>`<div class="intro">${cap(kicker)}<h1>${esc(title)}</h1><p>${esc(text)}</p></div>`
+const course=`${intro('JavaScript edition','Full-stack AI handbook','Read in order, or start with project files, shared instructions and your first skill in lessons 02, 04 and 09.')}
+<div class="course">
+<aside class="rail">${progress}<nav class="jump" aria-label="Chapters">${chapters.map((ch,i)=>`<a href="#chapter-${i+1}">${icon(ch.icon,17)}${esc(ch.title)}</a>`).join('')}</nav>
+<a class="btn" id="start" href="${lessons[0].url}"><span>Start reading</span>${icon('arrow')}</a></aside>
+<div class="course-list">${chapters.map((c,i)=>`<section class="chapter" id="chapter-${i+1}"><div class="chapter-title">${byChapter(c,i)}<div><small>${labels[i]}</small><h2>${esc(c.title)}</h2></div></div>${c.items.map(l=>toc(l)).join('')}</section>`).join('')}</div></div>`
+save('handbook.html',layout('handbook','Handbook','All chapters, lessons and quick references.',course))
+
+
+const categories=db.categories.map((g,i)=>`<section class="tool-group" id="category-${i+1}" data-category="${i+1}">
+  <div class="section-head"><div><small>Category ${num(i+1)}</small><h2>${esc(g.name)}</h2><p>${esc(g.desc)}</p></div></div>
+  <div class="tool-grid">${g.tools.map(t=>{
+    index.push({type:'Tool',name:t.title,path:toolURL(t),text:[t.what,t.note,t.kind,t.route,toolName(t),g.short].join(' ')})
+    return `<article id="tool-${t.id}" class="tool" data-route="${esc(t.route)}" data-pick="${db.picks.includes(t.id)}">
+      <div class="tool-title"><div><h3><a href="${esc(t.url)}" rel="noopener noreferrer" target="_blank">${esc(t.title)} ${icon('external',17)}</a></h3><code>${esc(toolName(t))}</code></div>
+      <button class="save bare enhanced" aria-label="Save ${esc(t.title)}" aria-pressed="false" title="Save to shortlist">${icon('bookmark',20)}</button></div>
+      <div class="labels"><span>${esc(t.route)}</span>${esc(t.kind)}${db.picks.includes(t.id)?'<b>Starter pick</b>':''}</div>
+      <p class="what">${esc(t.what)}</p><p class="note">${esc(t.note)}</p>
+    </article>`
+  }).join('')}</div>
+  <aside class="tip"><h3>${icon('bulb')} Try this</h3><p>${esc(g.example)}</p></aside></section>`).join('')
+const field=(id,placeholder)=>`<label class="search-field">${icon('search')}<input type="search" id="${id}" placeholder="${placeholder}" aria-label="${placeholder}"></label>`
+const toolbox=`${intro('GitHub directory','AI toolbox',tools.length+' projects across '+db.categories.length+' categories for Vue, React, Next.js and the work around them.')}
+<details class="legend"><summary>How to read the integration labels</summary>
+<dl>${Object.entries(db.legend).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+<p>Filters match exact labels. Check MCP, skills and standalone companions separately when looking for tools that can work with either assistant. AG refers to Antigravity.</p>
+<p>These projects were selected from public GitHub repositories and documentation. They have not all been benchmarked. Review the linked code, permissions, pricing and data handling before installing. Bookmark a tool to save it in this browser. Export your full shortlist to keep a copy.</p>
+</details>
+<div class="filters enhanced">
+  <div class="input-row">${field('tools-search','Search by name, task or repo')}
+  <select id="category" aria-label="Filter by category"><option value="">All categories</option>${db.categories.map((g,i)=>`<option value="${i+1}">${esc(g.short)}</option>`).join('')}</select>
+  <select id="route" aria-label="Filter by integration"><option value="">All integrations</option>${Object.keys(db.legend).map(k=>`<option>${esc(k)}</option>`).join('')}</select></div>
+  <div class="flags"><div id="matches" role="status"></div>
+  <button class="flag" id="picks" aria-pressed="false">Starter picks</button>
+  <button class="flag" id="saved" aria-pressed="false">${icon('bookmark',15)} Saved (<span id="saved-count">0</span>)</button>
+  <button class="text-link" id="reset">Reset</button>
+  <button class="text-link" id="export" disabled>${icon('download',15)} Export shortlist</button></div>
+</div>
+<div class="empty" id="empty" hidden><h2>No matching tools</h2><p>Try another search or save a project using its bookmark.</p><button class="btn secondary" id="clear">Show all tools</button></div>
+${categories}`
+save('toolbox.html',layout('toolbox','AI toolbox','A searchable directory of GitHub tools for JavaScript, Antigravity and Claude Code.',toolbox))
+prompts.sort((a,b)=>Number(b.id==='39')-Number(a.id==='39'))
+for(const p of prompts)index.push({type:'Prompt',name:p.title,path:'prompts.html#'+p.key,text:p.text})
+const library=`${intro('Copy and adapt','Prompt library',prompts.length+' examples from the handbook. Replace bracketed details with real paths, expected behavior and the checks you want to see.')}
+<div class="prompt-filter enhanced">${field('prompt-search','Filter prompts')}<span id="pcount" role="status"></span></div>
+<div class="prompt-grid">${prompts.map(p=>promptCard(p,true)).join('')}</div>
+<div class="empty" hidden id="no-prompts">No prompts found. Try “review”, “handoff” or “test”.</div>`
+save('prompts.html',layout('prompts','Prompt library','Reusable prompts for debugging, planning, reviewing and switching coding assistants.',library))
+const lab=`${intro('Daybook · JavaScript lab','The midnight bug','One diary entry appears on two different days. Trace it from the UI to a Node server and decide where the first incorrect value appears.')}
+<div class="lab-intro">${download}<span>ZIP · Node 22+ and npm · Synthetic data</span></div>
+<div class="lab-cols">
+<section><h2>Set up locally</h2><p>Extract the kit and open its <code>lab/</code> directory as your workspace. Run these commands one by one from inside that directory.</p>
+${snippet('npm run check:skills\nnpm test\nnpm run challenge','Terminal')}
+<p>Expect four passing baseline tests and two failing challenge tests. They reproduce the bug. Keep the original assertions intact.</p>
+${snippet('npm start','Terminal')}
+<p>Open <code>http://127.0.0.1:4173</code> on your computer. Compare the entries for May 10 and May 11, 2026. Stop the server with Ctrl+C and restart it after changes.</p></section>
+<section><h2>Follow the investigation</h2><div class="lab-links">${['36','37','38'].map((id,i)=>{const l=lesson(id);return `<a data-ref="${id}" href="${l.url}"><small>Step ${num(i+1)}</small><h3>${esc(l.title.split(' · ').pop())} ${icon('arrow')}</h3><p>${['Is the API already returning the duplicate?','Change the comparison and run both test suites.','Ask the other assistant to find a counterexample.'][i]}</p></a>`}).join('')}</div></section>
+</div>
+<section class="kit-info"><h2>What’s in the kit?</h2><p>The app runs locally with the Node standard library. Inside you’ll find four skills for both assistants, a project guide, a handoff template, optional plugin and hook examples, and an answer key outside the lab. Read the kit’s README before enabling anything.</p>${sideLink('lessons/09.html','How skills work')}</section>`
+save('labs.html',layout('labs','Daybook debugging lab','A hands-on three-part exercise with a local JavaScript app.',lab))
+index.push({type:'Lab',name:'The midnight bug',path:'labs.html',text:'Download the Daybook practice kit and templates. Three hands-on JavaScript exercises.'})
+save('assets/index-data.js','window.handbookIndex = '+JSON.stringify(index).replace(/</g,'\\u003c')+';')
+writeFileSync('docs/.nojekyll','')
+console.log(`Built ${lessons.length} reading pages, ${prompts.length} prompts and ${tools.length} tools.`)

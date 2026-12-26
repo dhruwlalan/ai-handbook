@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-stack development · AI Handbook</title>
+<meta name="description" content="A practical JavaScript handbook for Antigravity and Claude Code. Read the lessons, explore the toolbox or try the Daybook debugging lab.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+<script>try{if(localStorage.getItem('ai-handbook.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="./assets/style.css">
+<script defer src="./assets/index-data.js"></script>
+<script defer src="./assets/site.js"></script>
+</head>
+<body data-root="./" data-page="index">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap top-row">
+<a href="./index.html" class="brand"><img src="./assets/logo.svg" width="34" height="34" alt="">AI Handbook</a>
+<nav id="navigation" aria-label="Primary"><a href="./index.html" aria-current="page">Overview</a><a href="./handbook.html">Handbook</a><a href="./toolbox.html">Toolbox</a><a href="./prompts.html">Prompts</a><a href="./labs.html">Labs</a></nav>
+<div class="actions enhanced">
+<button id="open-search" class="search-trigger" aria-label="Search site"><svg class="i i-search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
+<button id="theme" class="bare" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="i i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/></svg><svg class="i i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M17 12A5 5 0 1 1 7 12a5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<button id="menu" class="bare" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><svg class="i i-menu" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></div></header>
+<main id="main" class="wrap"><section class="hero">
+  <div class="hero-title"><div class="eyebrow"><i></i>JavaScript edition</div>
+    <h1>The full-stack<br>AI handbook<span>.</span></h1>
+    <p>Use Antigravity and Claude Code to navigate a codebase, build features and verify changes across the stack.</p>
+    <div class="cta"><a class="btn" id="start" href="lessons/01.html"><span>Start reading</span> <svg class="i i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="btn secondary" href="toolbox.html"><svg class="i i-bag" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 9q0-2 2-2h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2zM3 12q9 3 18 0M12 13v2"/></svg> Explore 120 tools</a></div>
+  </div>
+  <img class="art" width="620" height="448" src="assets/stack.svg" alt="A stack of code layers connected to a terminal, a Git branch and a passing check">
+</section>
+<section class="home-section">
+  <div class="section-head"><div><h2>Browse the handbook</h2><p>42 lessons across 6 chapters, plus two quick references.</p></div><a class="text-link" href="handbook.html">All lessons <svg class="i i-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+  <div class="chapter-grid"><a class="chapter-card" href="handbook.html#chapter-1">
+  <div class="card-top"><div class="chapter-icon tint-0"><svg class="i i-folder" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg></div><small>Chapter 01</small><svg class="i i-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
+  <h3>Project files and setup</h3><p>Map the roles of AGENTS.md, SKILL.md and each assistant’s settings.</p>
+</a><a class="chapter-card" href="handbook.html#chapter-2">
+  <div class="card-top"><div class="chapter-icon tint-1"><svg class="i i-bolt" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg></div><small>Chapter 02</small><svg class="i i-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
+  <h3>Skills, hooks and tools</h3><p>Write your first skill, connect an MCP server and delegate a review.</p>
+</a><a class="chapter-card" href="handbook.html#chapter-3">
+  <div class="card-top"><div class="chapter-icon tint-2"><svg class="i i-blocks" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 3h7v7H3zm11 11h7v7h-7zM3 14h7v7H3zM14 6l4-4 4 4-4 4z"/></svg></div><small>Chapter 03</small><svg class="i i-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
+  <h3>Plugins in practice</h3><p>Compare Graphify and Ponytail, inspect a plugin and choose an integration.</p>
+</a><a class="chapter-card" href="handbook.html#chapter-4">
+  <div class="card-top"><div class="chapter-icon tint-3"><svg class="i i-branch" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 8v8m0-2c0-5 12 0 12-6M9 5a3 3 0 1 0-6 0 3 3 0 1 0 6 0zm12 0a3 3 0 1 0-6 0 3 3 0 1 0 6 0zM9 19a3 3 0 1 0-6 0 3 3 0 1 0 6 0z"/></svg></div><small>Chapter 04</small><svg class="i i-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
+  <h3>Working across sessions</h3><p>Manage context, hand off between assistants and isolate parallel changes.</p>
+</a><a class="chapter-card" href="handbook.html#chapter-5">
+  <div class="card-top"><div class="chapter-icon tint-4"><svg class="i i-stack" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></div><small>Chapter 05</small><svg class="i i-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
+  <h3>Full-stack engineering</h3><p>Trace a UI bug through a JavaScript app, test the fix and plan a release.</p>
+</a><a class="chapter-card" href="handbook.html#chapter-6">
+  <div class="card-top"><div class="chapter-icon tint-5"><svg class="i i-flask" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M8 3h8M9.5 3v7L4 19a1.5 1.5 0 0 0 1.5 2h13A1.5 1.5 0 0 0 20 19l-5.5-9V3M7 14h10"/></svg></div><small>Chapter 06</small><svg class="i i-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
+  <h3>Labs and field notes</h3><p>Solve a date bug in three stages, reuse prompts and plan your practice.</p>
+</a></div>
+</section>
+<section class="home-section">
+  <div class="section-head"><div><h2>Inside the toolbox</h2><p>Find a tool for the next task on your list.</p></div><a class="text-link" href="toolbox.html">All tools <svg class="i i-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+  <div class="feature-list"><a href="toolbox.html#tool-11"><strong>Graphify</strong><span>Build a queryable graph of code and supporting material. Trace relationships between functions.</span><svg class="i i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="toolbox.html#tool-51"><strong>Ponytail</strong><span>Challenge unnecessary code, reuse existing features and review a diff for risk and complexity.</span><svg class="i i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="toolbox.html#tool-1"><strong>Code Inspector</strong><span>Click a rendered element to open its source in your editor. Works across Vue, React and Next.js.</span><svg class="i i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="toolbox.html#tool-21"><strong>RTK</strong><span>Shorten repetitive Git, build and test output before it reaches the agent.</span><svg class="i i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+</section>
+<section class="home-lab"><div><div class="eyebrow"><i></i>Hands-on lab</div><h2>Why does midnight appear twice?</h2><p>Debug a JavaScript date filter, write a regression test and ask a second assistant to review the fix.</p></div><a class="text-link" href="labs.html">Try the lab <svg class="i i-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section></main>
+<footer><div class="wrap footer-row"><a href="./index.html" class="brand"><img src="./assets/logo.svg" width="34" height="34" alt="">AI Handbook</a><p>JavaScript edition <span>·</span> December 2026</p><a href="#top">Back to top <svg class="i i-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></footer>
+<dialog id="search-box" aria-label="Search the handbook">
+<div class="query-line"><svg class="i i-search" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input id="query" type="search" placeholder="Search lessons, prompts and tools" aria-label="Search lessons, prompts and tools" autocomplete="off" autofocus><button class="bare" id="close-search" aria-label="Close search"><svg class="i i-x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>
+<div id="result-label" role="status"></div><div id="results"></div>
+<div class="hint">↑ ↓ Move <span>↵ Open</span><span>Esc Close</span></div>
+</dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+</body></html>
