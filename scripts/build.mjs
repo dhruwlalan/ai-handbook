@@ -216,7 +216,7 @@ const stack=`<div id="sg-intro">${intro('Interactive guide','Build your AI stack
 <button type="button" id="printTool" class="sg-solid" hidden>Print page</button>
 </div>
 </div>
-<section id="reader" aria-label="AI Tool Field Guide" hidden>
+<section id="reader" data-host="both" aria-label="AI Tool Field Guide" hidden>
 <div class="bookBar"><button type="button" id="findTool" aria-controls="library" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span id="findText">Find a tool</span></button><small id="catMobile"></small></div>
 <div id="library" role="search" aria-label="Search ${tools.length} tools">
 <div class="bookTop"><div class="railTitle"><h2>Field guide</h2><small>${db.categories.length} categories</small></div>
@@ -228,6 +228,39 @@ const stack=`<div id="sg-intro">${intro('Interactive guide','Build your AI stack
 <div id="reading">
 <div id="leaf">
 <div class="bookNav"><span id="position" aria-live="polite" tabindex="-1">001 / ${tools.length}</span><div class="twoway"><a id="goPrev"><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg> Previous</a><a id="goNext">Next <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a></div></div>
+<div id="chooseHost">
+<div class="guidePick"><b>Show instructions for</b>
+<div class="guideSwitch" role="group" aria-label="Instruction view">
+<button type="button" id="showBoth" aria-pressed="true">Both</button>
+<button type="button" id="showAg" aria-pressed="false">Antigravity IDE</button>
+<button type="button" id="showCc" aria-pressed="false">Claude Code</button>
+</div></div>
+<details id="firsttime">
+<summary><span>Before you install <span class="optionalHelp">· Mac setup &amp; where to type</span></span><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+<div class="prepText">
+<h3>Start with one tool</h3>
+<p>The common install runs once. Then follow the box for your assistant. For a shared tool, you can reuse the same app or terminal setup in both. The switch only changes this reading view. Set your project separately in <a href="#stack">Builder</a>.</p>
+<h3>Open the correct folder</h3>
+<p>In Antigravity IDE open the project, then Terminal → New Terminal. In macOS Terminal type <code>cd </code> and drag the project folder in, then press Return. Use the app folder containing package.json for app dependencies. Use the repository root for project skills unless instructed otherwise.</p>
+<div class="code"><div><span>Terminal · check your location and prerequisites</span><button type="button" data-copy><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Copy</button></div><pre>pwd
+ls -a
+git --version
+node -v
+npm -v</pre></div>
+<h3>Install missing prerequisites only</h3>
+<p><a class="guideRef" target="_blank" rel="noopener noreferrer" href="https://brew.sh/">Homebrew ↗</a> installs Mac tools. If brew is missing, follow the official installer and its shell setup. Run <code>brew --version</code> in a new terminal. For missing Git, run <code>xcode-select --install</code> and complete the macOS prompts.</p>
+<p><a class="guideRef" target="_blank" rel="noopener noreferrer" href="https://nodejs.org/en/download">Node.js ↗</a> includes npm and npx. Keep the version pinned by your app. With Volta, use <code>volta run --node 24 npx PACKAGE --help</code> for a separate CLI needing Node 24, replacing PACKAGE with its real name. This leaves the project pin alone. Use the existing package manager for dependencies.</p>
+<p>Use <code>brew install uv</code> for Python tools, <code>brew install oven-sh/bun/bun</code> for Bun and <code>brew install --cask docker-desktop</code> for Docker Desktop if required. Open Docker Desktop once. Review scripts, permissions and outbound data before running third-party tools.</p>
+<h3>Antigravity IDE</h3>
+<p>Download <a class="guideRef" target="_blank" rel="noopener noreferrer" href="https://antigravity.google/download">Antigravity IDE ↗</a> for your Mac, open it, sign in and open the workspace. Use the agent panel for requests. Project skills live in <code>.agents/skills/name/SKILL.md</code> and plugins in <code>.agents/plugins/name/</code>. Reopen the workspace and check Customizations. If the installer chose a different folder, copy the complete reviewed skill folder into .agents/skills/ once.</p>
+<p><code>agy</code> is the separate Antigravity CLI. Only install it for a route that calls it. On the <a class="guideRef" target="_blank" rel="noopener noreferrer" href="https://antigravity.google/docs/getting-started/">official setup page ↗</a> choose CLI, review the macOS installer, then run <code>agy --version</code> and <code>agy</code> to sign in. For IDE plugins with a compatible manifest you may also put a reviewed plugin folder directly under .agents/plugins/.</p>
+<h3>Claude Code</h3>
+<p>For a new Mac setup, run <code>brew install --cask claude-code</code>, then <code>claude --version</code>. In the project run <code>claude</code> and sign in. Type commands beginning with / in the Claude Code chat, one line at a time. Commands beginning with claude, npm, npx or brew go in a regular terminal. Project skills belong under <code>.claude/skills/name/SKILL.md</code>.</p>
+<h3>Reading the examples</h3>
+<p>Copy code blocks to the file or chat named above each one. Replace sample names, paths, URLs and bracketed prompt text. Keep quotes around shell arguments. Run examples one command at a time. A trailing backslash continues a command on the next line. If a command is missing, check <code>command -v NAME</code>, restart your terminal and reopen the IDE.</p>
+<p>For an IDE MCP entry, merge the named server into the existing mcpServers object. The raw settings view is under the agent panel’s … → MCP Servers → Manage MCP Servers → View raw config. Check the selected file’s scope before saving. In Claude Code check /mcp. If a local command is missing, use the full executable path and check that the host can see it. Do not commit secrets or paste them into chat.</p>
+<div class="hostDocs"><a class="guideRef" target="_blank" rel="noopener noreferrer" href="https://antigravity.google/docs/skills/">IDE skills ↗</a><a class="guideRef" target="_blank" rel="noopener noreferrer" href="https://antigravity.google/docs/plugins/">IDE plugins ↗</a><a class="guideRef" target="_blank" rel="noopener noreferrer" href="https://antigravity.google/docs/mcp/">IDE MCP ↗</a><a class="guideRef" target="_blank" rel="noopener noreferrer" href="https://code.claude.com/docs/en/skills">Claude skills ↗</a><a class="guideRef" target="_blank" rel="noopener noreferrer" href="https://code.claude.com/docs/en/plugins/install">Claude plugins ↗</a><a class="guideRef" target="_blank" rel="noopener noreferrer" href="https://code.claude.com/docs/en/mcp">Claude MCP ↗</a></div>
+</div></details></div>
 <div id="bookArticle"></div>
 </div>
 <details id="bookFit"><summary><span>Fit for your setup &nbsp; · &nbsp; <span id="fitLabel"></span></span><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>

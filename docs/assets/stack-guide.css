@@ -333,3 +333,49 @@
  .sg-tabs a{padding:7px 8px;font-size:12.5px}
 }
 @media(max-width:370px){#stack-app .twoway a svg,.bookBar small{display:none}}
+
+/* Host instruction switch, prep notes, and walkthrough steps (grayscale tokens) */
+#reader .bookNav{margin-bottom:14px}
+#chooseHost{padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.guidePick,.guideSwitch,.hostTag,.hostDocs{display:flex;align-items:center;flex-wrap:wrap;gap:9px;justify-content:space-between}
+.guidePick b{font-size:14px}
+.guideSwitch{gap:3px;background:var(--hint);border:1px solid var(--line);padding:4px;border-radius:10px;display:grid;grid-template-columns:auto auto auto}
+#stack-app .guideSwitch button{padding:7px 12px;font-size:13px;line-height:1.35;border-radius:7px;color:var(--sub);font-weight:600}
+#stack-app .guideSwitch button:hover{color:var(--ink);background:var(--soft)}
+#stack-app .guideSwitch button[aria-pressed=true]{color:var(--btn-ink);background:var(--btn)}
+#stack-app .guideSwitch button[aria-pressed=true]:hover{color:var(--btn-ink);background:var(--btn-hover)}
+#firsttime{margin-top:11px}
+#firsttime summary{color:var(--ink);font-size:14px}
+.optionalHelp{font-weight:400;color:var(--sub)}
+.prepText{font-size:14px;padding:6px 0 6px;color:var(--text)}
+#stack-app .prepText h3{font-size:15.5px;margin:18px 0 6px;color:var(--ink)}
+.prepText .code{margin:10px 0!important}
+.prepText a{text-decoration:underline;text-underline-offset:3px}
+.hostDocs{margin-top:16px;justify-content:flex-start;gap:8px 16px}
+#reader .walkthrough>.feature{border-top:1px solid var(--line);padding-top:21px}
+#reader .walkthrough>.feature>h3{display:flex;align-items:center;gap:9px;margin-bottom:11px;font-size:19px;letter-spacing:-.03em;text-transform:none;color:var(--ink)}
+#reader .walkthrough>.feature>h3 span{display:grid;place-items:center;color:var(--btn-ink);background:var(--btn);font:700 12px/1 var(--mono);letter-spacing:0;width:27px;height:27px;border-radius:8px;flex:none}
+#reader .walkthrough .code{margin:12px 0 14px}
+#reader .walkthrough .code:last-child{margin-bottom:0}
+#reader .walkthrough .howhost .code{padding:12px 14px 14px}
+#reader .walkthrough>.duet{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+#reader .walkthrough>.duet .feature{margin-top:0}
+#reader .walkthrough .checkhow{margin-bottom:10px}
+#reader .walkthrough .howhost{background:var(--hint);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:10px;margin-top:14px;padding:15px 18px;font-size:14.5px}
+#reader .walkthrough .howhost.route-cc{background:var(--soft);border-left-style:dashed}
+.hostTag{margin-bottom:10px;gap:4px 14px}
+#stack-app .hostTag h4{font-size:16px;color:var(--ink)}
+.hostTag span{font:12px/1.35 var(--mono);color:var(--sub)}
+#reader .walkthrough .code.exampleAsk{background:var(--soft);color:var(--ink);border:1px solid var(--strong)}
+#reader .walkthrough .exampleAsk>div,#reader .walkthrough .exampleAsk button{color:var(--ink);border-color:var(--strong)}
+#reader .walkthrough .exampleAsk button:hover{background:var(--line);color:var(--ink)}
+#reader .walkthrough .exampleAsk pre{font:inherit;line-height:1.52;white-space:pre-wrap}
+#reader .scopeTag{color:var(--ink);background:var(--soft);border:1px solid var(--strong);border-radius:6px;display:inline-block;padding:4px 10px;font-size:13px;font-weight:700;margin:0 0 11px}
+#reader[data-host=cc] .route-ag,#reader[data-host=ag] .route-cc,.altNotice,
+#reader[data-host=ag] .only-cc :is(.basehow,.usehow,.checkhow,.duet),#reader[data-host=cc] :is(.only-ag,.only-cli) :is(.basehow,.usehow,.checkhow,.duet){display:none}
+#reader[data-host=ag] .only-cc .altNotice,#reader[data-host=cc] :is(.only-ag,.only-cli) .altNotice{display:block;color:var(--sub);margin-top:13px;font-size:14px}
+#reader .walkthrough .code>div>span{white-space:normal;overflow-wrap:anywhere}
+#reader .howhost pre{font-size:13px}
+@media(max-width:990px){.guideSwitch{grid-template-columns:1fr 1.9fr 1.6fr;width:100%}#stack-app .guideSwitch button{padding:8px 4px}}
+@media(max-width:540px){#stack-app .guideSwitch button{font-size:12px}.optionalHelp{display:none}.guidePick{gap:7px}#reader .walkthrough .howhost{padding:12px}#reader .howhost pre{font-size:12px}#reader .walkthrough .howhost .code{margin-left:-4px;margin-right:-4px;padding:10px 10px 12px}}
+@media print{#chooseHost,#firsttime,.altNotice{display:none!important}#reader .walkthrough .code,#reader .walkthrough .howhost,.duet{break-inside:avoid}#reader .walkthrough .howhost{font-size:10pt}#reader .walkthrough>.feature{margin:10px 0;padding-top:8px}#reader .howhost pre{font-size:9pt}#reader .walkthrough .howhost .code,#reader .walkthrough .code>div,#reader .walkthrough .code.exampleAsk{background:#f2f2f2;color:#111;border-color:#ccc}#reader .walkthrough>.feature>h3 span{background:#111;color:#fff}}
