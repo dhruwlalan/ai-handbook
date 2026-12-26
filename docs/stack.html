@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Stack Builder · AI Handbook</title>
-<meta name="description" content="Choose your framework, assistant and task to get a tailored shortlist, setup guide and measurement sheet from 120 developer tools.">
+<meta name="description" content="Choose your framework, assistant and task to get a tailored shortlist, setup guide, 120-tool field guide and measurement sheet.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
 <script>try{if(localStorage.getItem('ai-handbook.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
@@ -24,7 +24,7 @@
 <button id="theme" class="bare" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="i i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/></svg><svg class="i i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M17 12A5 5 0 1 1 7 12a5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
 <button id="menu" class="bare" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><svg class="i i-menu" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></div></header>
-<main id="main" class="wrap"><div class="intro"><div class="eyebrow"><i></i>Interactive guide</div><h1>Build your AI stack</h1><p>Choose how you work. Get a focused shortlist, setup steps and measurement sheet from 120 developer tools.</p></div>
+<main id="main" class="wrap"><div id="sg-intro"><div class="intro"><div class="eyebrow"><i></i>Interactive guide</div><h1>Build your AI stack</h1><p>Choose how you work. Get a focused shortlist, setup steps, 120-tool field guide and measurement sheet.</p></div></div>
 <div id="stack-app">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
@@ -42,16 +42,53 @@
 <symbol id="i-react" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.25"><ellipse cx="12" cy="12" rx="11" ry="4.3"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.45" fill="currentColor"/></g></symbol>
 <symbol id="i-next" viewBox="0 0 24 24"><circle fill="currentColor" stroke="none" cx="12" cy="12" r="11.5"/><path stroke="var(--panel)" stroke-width="1.65" d="M7 17V7l11 14M16 7v6"/></symbol>
 </defs></svg>
-<noscript><p class="sg-noscript">This interactive builder needs JavaScript to calculate your recommendations. Browse the <a href="toolbox.html">AI toolbox</a> instead.</p></noscript>
+<noscript><p class="sg-noscript">This interactive builder and field guide needs JavaScript to display individual pages and calculate recommendations. Browse the <a href="toolbox.html">AI toolbox</a> instead.</p></noscript>
 <div class="sg-bar">
 <nav class="sg-tabs" aria-label="Stack Builder sections">
 <a href="#stack"><svg class="ic" aria-hidden="true"><use href="#i-tune"/></svg>Builder</a>
 <a href="#setup"><svg class="ic" aria-hidden="true"><use href="#i-guide"/></svg>Setup</a>
-<a href="#audit"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>All 120</a>
+<a href="#audit"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Tool fit</a>
 <a href="#measure"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Measure</a>
+<a id="bookTab" href="#reader"><svg class="ic" aria-hidden="true"><use href="#i-guide"/></svg>Field guide</a>
 </nav>
+<div class="sg-actions">
 <button type="button" class="sg-solid" id="save"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Export <span class="sg-wide">setup</span></button>
+<button type="button" id="printTool" class="sg-solid" hidden>Print page</button>
 </div>
+</div>
+<section id="reader" aria-label="AI Tool Field Guide" hidden>
+<div class="bookBar"><button type="button" id="findTool" aria-controls="library" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span id="findText">Find a tool</span></button><small id="catMobile"></small></div>
+<div id="library" role="search" aria-label="Search 120 tools">
+<div class="bookTop"><div class="railTitle"><h2>Field guide</h2><small>12 categories</small></div>
+<label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="bookSearch" type="search" placeholder="Name, task or page number" aria-label="Search by name, task or page number"></label>
+<select id="bookCat" aria-label="Choose a category"><option value="">All categories</option><option>Find the file behind the UI</option><option>Understand a large codebase</option><option>Cut unnecessary context</option><option>Memory and usage tracking</option><option>Antigravity and cross-tool workflows</option><option>Plan, implement and review</option><option>Framework and design skills</option><option>Find and manage extensions</option><option>Browser automation and tests</option><option>Connect services and APIs</option><option>Git, parallel work and PRs</option><option>Keep generated changes in check</option></select>
+<div class="railTitle"><span id="bookTotal" role="status">120 of 120 tools</span><button class="link" type="button" id="bookClear">Clear filters</button></div></div>
+<div id="bookList"><p id="emptyBook" hidden>No matches. Try another keyword or clear the filters.</p></div>
+</div>
+<div id="reading">
+<div id="leaf">
+<div class="bookNav"><span id="position" aria-live="polite" tabindex="-1">001 / 120</span><div class="twoway"><a id="goPrev"><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg> Previous</a><a id="goNext">Next <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a></div></div>
+<div id="bookArticle"></div>
+</div>
+<details id="bookFit"><summary><span>Fit for your setup &nbsp; · &nbsp; <span id="fitLabel"></span></span><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+<div id="fitCopy"><p id="fitProfile" class="fitProfile"></p><p id="fitText"></p><a href="#stack">Change project settings →</a></div></details>
+<details class="gloss"><summary>Quick glossary <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+<dl>
+<dt>Skill</dt><dd>A reusable procedure an assistant can follow. A SKILL.md file describes when to use it and what to do.</dd>
+<dt>Plugin</dt><dd>An extension installed in a particular app. It can bundle skills, commands and integrations.</dd>
+<dt>CLI</dt><dd>A command-line interface. You type commands into a terminal, usually from the project folder.</dd>
+<dt>MCP</dt><dd>The Model Context Protocol lets an assistant connect to a server that offers tools or data. The server can run on your Mac or at a remote address.</dd>
+<dt>Hook</dt><dd>A command that runs when an event occurs, such as a commit or an assistant editing a file. Inspect the command before enabling it.</dd>
+<dt>Context</dt><dd>The instructions, conversation, files and results the assistant can currently use. A token is a unit of content the model processes.</dd>
+<dt>Index</dt><dd>A searchable map of code or documents. Check when it was built before trusting a result.</dd>
+<dt>Diff</dt><dd>The lines added, removed or changed between two versions. A staged diff shows the changes selected for your next commit.</dd>
+<dt>CI</dt><dd>Continuous integration. Automated checks run when changes are pushed or proposed for review.</dd>
+</dl></details>
+<div id="closing"><a class="back" id="bottomPrev"></a><a class="forward" id="bottomNext"></a></div>
+<div id="bookMeta">Use ← and → to turn pages, or / to search. &nbsp; · &nbsp; December 2026<br>Examples follow project documentation. Check versions and permissions before running them.</div>
+</div>
+</section>
+<div id="builderZone">
 <div class="sg-frame">
 <aside class="sg-aside" aria-labelledby="asideTitle">
 <div class="sg-rail"><div class="railTitle"><h2 id="asideTitle">Your project</h2><button class="link" id="reset" type="button">Reset</button></div>
@@ -82,7 +119,7 @@
 <section id="stack" class="screen"><div id="picks"></div></section>
 <section id="setup" class="screen" hidden><div id="instructions"></div></section>
 <section id="audit" class="screen" hidden>
-<div class="headline"><div class="eyebrow" id="auditScope"></div><h2>All 120 decisions</h2><p>Each verdict reflects the current selection. Open any row for the project link and setup notes.</p></div>
+<div class="headline"><div class="eyebrow" id="auditScope"></div><h2>All 120 decisions</h2><p>Each verdict reflects the current selection. Expand any tool to read its field guide and setup notes.</p></div>
 <div class="controls">
 <div class="searchrow"><label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Search tools or problems" aria-label="Search tools or problems"></label>
 <select id="category" aria-label="Filter by category"></select></div>
@@ -107,6 +144,7 @@
 <p>Count a fix when it meets the requirement, passes the agreed checks and survives review. If more fixes reopen, inspect those failures before keeping a tool.</p>
 <p>Use equivalent token fields and cache accounting. Compare the two assistants separately. Missing records are unknown. Token counts, command compression and subscription quotas measure different things.</p></div>
 </section>
+</div>
 </div>
 </div>
 <div id="toast" role="status" hidden></div>
